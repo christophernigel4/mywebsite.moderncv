@@ -1,0 +1,2126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Portfolio - Modern CV</title>
+  <!-- EmailJS Library for sending welcome emails -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { height: 100%; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; margin-top: 0; min-height: 100vh; color: #333; transition: background 0.3s, color 0.3s; }
+    body.dark-theme { background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%); color: #e0e0e0; }
+    body.blue-theme { background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%); color: #0d47a1; }
+    .container { max-width: 900px; margin: 60px auto 0; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.2); transition: background 0.3s, color 0.3s; }
+    body.dark-theme .container { background: #2d2d2d; }
+    body.blue-theme .container { background: #e3f2fd; }
+    .profile-pic { width: 150px; height: 150px; border-radius: 50%; border: 4px solid white; margin: 0 auto 20px; display: block; object-fit: cover; background: white; }
+    .header h1 { font-size: 32px; margin-bottom: 5px; }
+    .header p { font-size: 16px; opacity: 0.9; margin-bottom: 15px; }
+    .contact-info { display: flex; justify-content: center; gap: 20px; font-size: 14px; margin-top: 15px; }
+    .contact-info span { display: flex; align-items: center; gap: 5px; }
+    
+    .content { padding: 40px 30px; }
+    .section { margin-bottom: 30px; }
+    .section h2 { color: #667eea; font-size: 20px; margin-bottom: 15px; border-bottom: 2px solid #667eea; padding-bottom: 10px; }
+    
+    .project { background: #f9f9f9; padding: 15px; border-left: 4px solid #667eea; margin-bottom: 15px; border-radius: 4px; }
+    .project h4 { color: #333; margin-bottom: 5px; }
+    .project p { color: #666; font-size: 14px; }
+    
+    .skill-tag { display: inline-block; background: #667eea; color: white; padding: 6px 12px; border-radius: 20px; margin-right: 8px; margin-bottom: 8px; font-size: 13px; }
+    
+    /* Social Links */
+    .social-links { display: flex; justify-content: center; gap: 15px; margin-top: 15px; flex-wrap: wrap; }
+    .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #667eea; color: white; text-decoration: none; font-size: 18px; transition: 0.3s; }
+    .social-links a:hover { background: #764ba2; transform: scale(1.1); }
+    
+    /* CTA Buttons */
+    .cta-buttons { display: flex; gap: 15px; justify-content: center; margin: 25px 0; flex-wrap: wrap; }
+    .cta-btn { background: #28a745; color: white; border: none; padding: 12px 25px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold; transition: 0.3s; }
+    .cta-btn:hover { background: #218838; }
+    .cta-btn.secondary { background: #007bff; }
+    .cta-btn.secondary:hover { background: #0056b3; }
+    
+    /* Experience Card */
+    .experience { background: #f9f9f9; padding: 15px; border-left: 4px solid #667eea; margin-bottom: 15px; border-radius: 4px; }
+    .experience h4 { color: #333; margin-bottom: 3px; }
+    .experience .company { color: #667eea; font-weight: bold; font-size: 13px; }
+    .experience .duration { color: #999; font-size: 12px; }
+    .experience p { color: #666; font-size: 14px; margin-top: 8px; }
+    
+    /* Testimonial */
+    .testimonial { background: #f0f7ff; padding: 20px; border-left: 4px solid #ffc107; margin-bottom: 15px; border-radius: 4px; }
+    .testimonial p { color: #555; font-style: italic; margin-bottom: 10px; }
+    .testimonial .author { font-weight: bold; color: #667eea; }
+    
+    /* Certification Badge */
+    .cert-badge { display: inline-block; background: #ffc107; color: #333; padding: 8px 15px; border-radius: 20px; margin-right: 8px; margin-bottom: 8px; font-size: 12px; font-weight: bold; }
+    
+    /* Gallery Grid */
+    .portfolio-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px; }
+    .gallery-item { position: relative; overflow: hidden; border-radius: 8px; aspect-ratio: 16/9; background: #ddd; cursor: pointer; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
+    .gallery-item:hover img { transform: scale(1.05); }
+    
+    /* Analytics */
+    .analytics-box { background: #e8f5e9; padding: 15px; border-radius: 8px; text-align: center; margin: 10px 0; }
+    .analytics-box .number { font-size: 24px; font-weight: bold; color: #28a745; }
+    .analytics-box .label { color: #666; font-size: 13px; }
+    
+    .edit-section { background: #f0f0f0; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; color: #333; font-weight: bold; }
+    .form-group input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+    .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; resize: vertical; }
+    .form-group select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+    button { background: #667eea; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #764ba2; }
+    
+    .navbar { background: #667eea; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+    .navbar button { margin: 0; }
+
+    /* Dark Theme Styles */
+    body.dark-theme { background: linear-gradient(135deg, #232526 0%, #414345 100%) !important; color: #e0e0e0 !important; }
+    .dark-theme .container { background: #232526 !important; color: #e0e0e0 !important; box-shadow: 0 10px 40px rgba(0,0,0,0.7) !important; }
+    .dark-theme .header { background: linear-gradient(135deg, #232526 0%, #414345 100%) !important; color: #fff !important; }
+    .dark-theme .navbar { background: linear-gradient(135deg, #232526 0%, #414345 100%) !important; color: #fff !important; }
+    .dark-theme .section { color: #e0e0e0 !important; }
+    .dark-theme .section h2 { color: #a0aec0 !important; border-bottom-color: #a0aec0 !important; }
+    .dark-theme .section p { color: #e0e0e0 !important; }
+    .dark-theme .edit-section { background: #2c2c2c !important; color: #e0e0e0 !important; }
+    .dark-theme .project { background: #2c2c2c !important; color: #e0e0e0 !important; border-left-color: #a0aec0 !important; }
+    .dark-theme .project h4 { color: #e0e0e0 !important; }
+    .dark-theme .project p { color: #e0e0e0 !important; }
+    .dark-theme .skill-tag { background: #414345 !important; color: #fff !important; }
+    .dark-theme .theme-bar { background: #111 !important; color: #fff !important; }
+    .dark-theme input, .dark-theme textarea, .dark-theme select { background: #2c2c2c !important; color: #e0e0e0 !important; border: 1px solid #444 !important; }
+    .dark-theme button { background: #414345 !important; color: #fff !important; }
+    .dark-theme button:hover { background: #555 !important; }
+    .dark-theme .form-group label { color: #e0e0e0 !important; }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .container { margin: 20px auto; }
+      .header h1 { font-size: 24px; }
+      .content { padding: 20px 15px; }
+      .portfolio-gallery { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+      .cta-buttons { flex-direction: column; }
+      .cta-btn { width: 100%; }
+      .contact-info { flex-direction: column; gap: 10px; }
+      .social-links { gap: 10px; }
+    }
+    
+    @media (max-width: 480px) {
+      body { padding: 10px; }
+      .navbar { padding: 10px 15px; flex-direction: column; gap: 10px; }
+      .header h1 { font-size: 20px; }
+      .section h2 { font-size: 16px; }
+      .content { padding: 15px 10px; }
+      .portfolio-gallery { grid-template-columns: 1fr; }
+      .profile-pic { width: 120px; height: 120px; }
+    }
+
+    /* Top Menu Bar */
+    .top-menu { background: #667eea; color: white; padding: 15px 30px; position: sticky; top: 50px; z-index: 999; position: relative; }
+    .menu-toggle { background: #667eea; color: white; border: none; padding: 12px 20px; font-size: 16px; cursor: pointer; border-radius: 4px; font-weight: bold; transition: 0.3s; }
+    .menu-toggle:hover { background: #764ba2; }
+    .menu-items { display: none; background: #667eea; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 30px; border-radius: 4px; min-width: 200px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+    .menu-items.active { display: flex; }
+    .menu-items a { color: white; text-decoration: none; padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,0.2); cursor: pointer; transition: 0.3s; }
+    .menu-items a:hover { background: #764ba2; }
+    .menu-items a:last-child { border-bottom: none; }
+    .dark-theme .top-menu { background: linear-gradient(135deg, #232526 0%, #414345 100%) !important; }
+    .dark-theme .menu-toggle { background: #414345; color: #e0e0e0; }
+    .dark-theme .menu-toggle:hover { background: #555; }
+    .dark-theme .menu-items { background: #414345; }
+    .dark-theme .menu-items a { color: #e0e0e0; border-bottom-color: rgba(224,224,224,0.2); }
+    .dark-theme .menu-items a:hover { background: #555; }
+
+    /* Admin Modal */
+    .admin-modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
+    .admin-modal.active { display: flex; align-items: center; justify-content: center; }
+    body.modal-open { overflow: hidden; }
+    .admin-content { background: white; padding: 30px; border-radius: 8px; max-width: 500px; width: 90%; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+    .admin-content h2 { margin-bottom: 20px; color: #333; }
+    .admin-content input { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 4px; }
+    .admin-content button { background: #667eea; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin-right: 10px; }
+    .admin-content button:hover { background: #764ba2; }
+    .dark-theme .admin-content { background: #232526; color: #e0e0e0; }
+    .dark-theme .admin-content h2 { color: #e0e0e0; }
+    .dark-theme .admin-content input { background: #2c2c2c; color: #e0e0e0; border-color: #444; }
+    .dark-theme .admin-content button { background: #414345; }
+    .dark-theme .admin-content button:hover { background: #555; }
+
+    /* Messaging System Styles */
+    .message-btn { position: relative; display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 16px; transition: 0.3s; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3); }
+    .message-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4); }
+    .message-badge { position: absolute; top: -10px; right: -10px; background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); color: white; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: bold; border: 3px solid white; box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    
+    /* Message Modal */
+    .message-modal { display: none; position: fixed; z-index: 3000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
+    .message-modal.active { display: flex; align-items: center; justify-content: center; }
+    .message-container { background: white; border-radius: 12px; width: 90%; max-width: 600px; height: 80vh; max-height: 700px; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+    .message-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 12px 12px 0 0; display: flex; justify-content: space-between; align-items: center; }
+    .message-header h3 { margin: 0; font-size: 18px; }
+    .message-close { background: none; border: none; color: white; font-size: 24px; cursor: pointer; opacity: 0.8; transition: 0.3s; }
+    .message-close:hover { opacity: 1; }
+    
+    .message-content { flex: 1; overflow-y: auto; padding: 20px; background: #f8f9fa; }
+    .message-item { margin-bottom: 15px; }
+    .message-visitor { text-align: left; }
+    .message-owner { text-align: right; }
+    .message-box { display: inline-block; max-width: 80%; padding: 12px 15px; border-radius: 10px; word-wrap: break-word; }
+    .message-visitor .message-box { background: #e9ecef; color: #333; border-radius: 15px 15px 15px 0; }
+    .message-owner .message-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 15px 15px 0 15px; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3); }
+    .message-admin-badge { display: inline-block; background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%); color: #333; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; margin-bottom: 6px; box-shadow: 0 2px 6px rgba(255, 215, 0, 0.3); }
+    .message-time { font-size: 12px; color: #999; margin-top: 5px; }
+    .message-visitor .message-time { text-align: left; }
+    .message-owner .message-time { text-align: right; }
+    
+    .message-input-area { padding: 15px; background: white; border-top: 1px solid #ddd; display: flex; gap: 10px; align-items: flex-end; }
+    .message-input-area textarea { flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 8px; resize: vertical; min-height: 50px; max-height: 120px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 14px; }
+    .message-input-area button { background: #667eea; color: white; border: none; padding: 12px 25px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s; white-space: nowrap; }
+    .message-input-area button:hover { background: #764ba2; }
+    
+    .dark-theme .message-container { background: #232526; color: #e0e0e0; }
+    .dark-theme .message-content { background: #1a1a1a; }
+    .dark-theme .message-visitor .message-box { background: #2c2c2c; color: #e0e0e0; }
+    .dark-theme .message-input-area { background: #232526; border-top-color: #444; }
+    .dark-theme .message-input-area textarea { background: #2c2c2c; color: #e0e0e0; border-color: #444; }
+    .dark-theme .message-input-area button { background: #414345; }
+    .dark-theme .message-input-area button:hover { background: #555; }
+
+    /* Message notification */
+    #messageBtn { position: relative; }
+  </style>
+</head>
+<body>
+  <!-- Banned User Modal -->
+  <div class="admin-modal" id="bannedModal">
+    <div class="admin-content" style="max-width: 600px; background: linear-gradient(135deg, #dc3545 0%, #c82333 100%); color: white;">
+      <div style="text-align: center; padding: 40px 20px;">
+        <div style="font-size: 80px; margin-bottom: 20px;">🚫</div>
+        <h2 style="color: white; font-size: 32px; margin-bottom: 15px;">ACCESS DENIED</h2>
+        <p style="font-size: 18px; margin-bottom: 10px; color: #11048d;">You Have Been Banned</p>
+        <p style="font-size: 14px; color: #ffe0e0; margin-bottom: 20px;">Your account has been suspended from accessing this website.</p>
+        <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+          <p style="font-size: 13px; color: #ffe0e0;"><strong>Banned Email:</strong> <span id="bannedEmail"></span></p>
+          <p style="font-size: 13px; color: #ffe0e0;"><strong>Reason:</strong> Account violation</p>
+        </div>
+        <p style="font-size: 14px; color: #21e707; opacity: 0.8;">If you believe this is a mistake, you can request a review.</p>
+        <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+          <button onclick="window.location.href='original_site.html'" style="background: white; color: #dc3545; border: none; padding: 12px 30px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 14px;">Return Home</button>
+          <button onclick="openReviewRequest()" style="background: #ffc107; color: #333; border: none; padding: 12px 30px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 14px;">📝 Request Review</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ban Review Request Modal -->
+  <div class="admin-modal" id="reviewRequestModal">
+    <div class="admin-content" style="max-width: 500px;">
+      <h2>Request Review of Ban</h2>
+      <p style="color: #666; margin-bottom: 20px; font-size: 14px;">Please explain why you believe your ban should be reviewed</p>
+      
+      <div class="form-group">
+        <label style="margin-bottom: 5px; display: block; color: #333; font-weight: bold;">Your Email</label>
+        <input type="email" id="reviewEmail" placeholder="Your email address" readonly style="background: #f0f0f0; cursor: not-allowed;" />
+      </div>
+      
+      <div class="form-group">
+        <label style="margin-bottom: 5px; display: block; color: #333; font-weight: bold;">Your Complaint/Appeal</label>
+        <textarea id="reviewComplaint" placeholder="Explain your situation and why you should be unbanned..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; resize: vertical; min-height: 150px;"></textarea>
+      </div>
+      
+      <button onclick="submitReviewRequest()" style="width: 100%; background: #667eea; color: white; border: none; padding: 12px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 10px;">Submit Review Request</button>
+      <button onclick="closeReviewRequest()" style="width: 100%; background: #ddd; color: #333; border: none; padding: 12px; border-radius: 4px; cursor: pointer; font-weight: bold;">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Step 1: Email/Password Login Modal -->
+  <div class="admin-modal" id="loginModal">
+    <div class="admin-content" style="max-width: 450px;">
+      <h2>Sign In to CV Builder</h2>
+      <p style="color: #666; margin-bottom: 20px; font-size: 14px;">Already have an account? Sign in here</p>
+      
+      <div class="form-group">
+        <label style="margin-bottom: 5px; display: block; color: #333; font-weight: bold;">Email Address</label>
+        <input type="email" id="loginEmail" placeholder="Enter your email address" />
+      </div>
+      <div class="form-group">
+        <label style="margin-bottom: 5px; display: block; color: #333; font-weight: bold;">Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter your password" />
+      </div>
+      <button onclick="userLogin()" style="width: 100%; background: #667eea; color: white; border: none; padding: 12px; border-radius: 4px; cursor: pointer; font-weight: bold;">Sign In</button>
+      <button onclick="showNoAccountModal()" style="width: 100%; background: #999; color: white; border: none; padding: 12px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 10px;">Don't have an account?</button>
+      <button onclick="skipLogin()" style="width: 100%; background: #ddd; color: #333; border: none; padding: 12px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 10px;">Skip for Now</button>
+    </div>
+  </div>
+
+  <!-- Step 2: No Account Options Modal -->
+  <div class="admin-modal" id="noAccountModal">
+    <div class="admin-content" style="max-width: 450px;">
+      <h2>Create Account</h2>
+      <p style="color: #666; margin-bottom: 20px; font-size: 14px;">Choose how you want to create your account</p>
+      
+      <!-- Google Login Button -->
+      <button onclick="googleLogin()" style="width: 100%; background: #fff; color: #333; border: 2px solid #4285f4; padding: 12px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+        <span style="font-size: 20px;">🔵</span>
+        Continue with Google
+      </button>
+      
+      <div style="text-align: center; margin: 20px 0; position: relative;">
+        <div style="border-top: 1px solid #ddd;"></div>
+        <span style="position: absolute; left: 50%; transform: translateX(-50%); top: -12px; background: white; padding: 0 10px; color: #999; font-size: 12px;">OR</span>
+      </div>
+      
+      <!-- Gmail Signup Button -->
+      <button onclick="gmailSignup()" style="width: 100%; background: #ea4335; color: white; border: none; padding: 12px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+        <span style="font-size: 20px;">📧</span>
+        Sign up with Gmail
+      </button>
+      
+      <button onclick="backToLogin()" style="width: 100%; background: #ddd; color: #333; border: none; padding: 12px; border-radius: 4px; cursor: pointer; font-weight: bold;">← Back to Login</button>
+    </div>
+  </div>
+
+  <!-- Message Modal -->
+  <div class="message-modal" id="messageModal">
+    <div class="message-container">
+      <div class="message-header">
+        <h3>💬 Messages</h3>
+        <button class="message-close" onclick="closeMessageModal()">✕</button>
+      </div>
+      
+      <div class="message-content" id="messageContent">
+        <div style="text-align: center; padding: 40px 20px; color: #999;">
+          <p style="font-size: 18px; margin-bottom: 10px;">📭 No messages yet</p>
+          <p style="font-size: 14px;">Messages from visitors will appear here</p>
+        </div>
+      </div>
+      
+      <div class="message-input-area">
+        <textarea id="messageText" placeholder="Type your message here..."></textarea>
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complaint Modal -->
+  <div class="message-modal" id="complaintModal">
+    <div class="message-container">
+      <div class="message-header">
+        <h3>📋 File a Complaint</h3>
+        <button class="message-close" onclick="closeComplaintModal()">✕</button>
+      </div>
+      
+      <div style="flex: 1; overflow-y: auto; padding: 20px; background: #f8f9fa;">
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; color: #333; font-weight: bold; margin-bottom: 5px;">Your Name</label>
+          <input type="text" id="complaintName" placeholder="Enter your name" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;" />
+        </div>
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; color: #333; font-weight: bold; margin-bottom: 5px;">Your Email</label>
+          <input type="email" id="complaintEmail" placeholder="Enter your email" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;" />
+        </div>
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; color: #333; font-weight: bold; margin-bottom: 5px;">Complaint Category</label>
+          <select id="complaintCategory" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+            <option value="">Select a category</option>
+            <option value="bug">Bug Report</option>
+            <option value="feature">Feature Request</option>
+            <option value="performance">Performance Issue</option>
+            <option value="design">Design Issue</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; color: #333; font-weight: bold; margin-bottom: 5px;">Description</label>
+          <textarea id="complaintMessage" placeholder="Describe your complaint in detail..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; resize: vertical; min-height: 120px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;"></textarea>
+        </div>
+      </div>
+      
+      <div class="message-input-area">
+        <button onclick="submitComplaint()" style="flex: 1;">Submit Complaint</button>
+        <button onclick="closeComplaintModal()" style="background: #ddd; color: #333; flex: 0.5;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visitor Chat Modal (for people viewing this CV) -->
+  <div class="message-modal" id="visitorChatModal">
+    <div class="message-container">
+      <div class="message-header">
+        <h3>💬 Send a Message</h3>
+        <button class="message-close" onclick="closeVisitorChatModal()">✕</button>
+      </div>
+      
+      <div style="flex: 1; overflow-y: auto; padding: 20px; background: #f8f9fa;">
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; color: #333; font-weight: bold; margin-bottom: 5px;">Your Name</label>
+          <input type="text" id="visitorChatName" placeholder="Enter your name" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;" />
+        </div>
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; color: #333; font-weight: bold; margin-bottom: 5px;">Your Email</label>
+          <input type="email" id="visitorChatEmail" placeholder="Enter your email" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;" />
+        </div>
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; color: #333; font-weight: bold; margin-bottom: 5px;">Your Message</label>
+          <textarea id="visitorChatMessage" placeholder="Type your message here..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; resize: vertical; min-height: 150px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;"></textarea>
+        </div>
+      </div>
+      
+      <div class="message-input-area">
+        <button onclick="sendVisitorChatMessage()" style="flex: 1; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 12px 25px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s; font-size: 16px;">📤 Send Message</button>
+        <button onclick="closeVisitorChatModal()" style="background: #ddd; color: #333; flex: 0.5; border: none; padding: 12px; border-radius: 6px; cursor: pointer; font-weight: bold;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Menu -->
+  <div class="top-menu">
+    <button class="menu-toggle" onclick="toggleMenu()">☰ Menu</button>
+    <div class="menu-items" id="menuItems">
+      <a onclick="scrollToSection('profile')">Profile</a>
+      <a onclick="scrollToSection('education')">Education</a>
+      <a onclick="scrollToSection('projects')">Projects</a>
+      <a onclick="scrollToSection('skills')">Skills</a>
+      <a onclick="scrollToSection('contact')">Contact</a>
+      <a id="loginMenuOption" onclick="openLoginModal()">🔐 Login</a>
+      <a id="logoutMenuOption" style="display: none; color: #90EE90;" onclick="logout()">✓ You have been logged in</a>
+      <a onclick="openAdminLogin()">Admin</a>
+      <div style="border-top: 1px solid rgba(255,255,255,0.2); padding: 10px 20px; margin-top: 5px;">
+        <div style="font-weight: bold; margin-bottom: 8px; font-size: 13px;">Theme:</div>
+        <label style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px; cursor: pointer;">
+          <input type="radio" name="theme" value="light" id="themeLight" checked onchange="setTheme('light')">
+          <span style="font-size: 13px;">Light</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="radio" name="theme" value="dark" id="themeDark" onchange="setTheme('dark')">
+          <span style="font-size: 13px;">Dark</span>
+        </label>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="navbar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+      <h1 style="margin: 0;">Modern CV Builder</h1>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <select id="themeSelector" onchange="changeTheme(this.value)" style="padding: 8px 12px; border-radius: 4px; border: none; background: white; color: #333; font-weight: bold; cursor: pointer; transition: 0.3s;">
+          <option value="light">☀️ Light</option>
+          <option value="dark">🌙 Dark</option>
+          <option value="blue">🔵 Blue</option>
+        </select>
+        <button id="messageBtn" class="message-btn" onclick="openMessageModal()" style="position: relative;">
+          ✉️
+          <span id="messageBadge" class="message-badge" style="display: none;">0</span>
+        </button>
+        <button id="complaintBtn" style="background: linear-gradient(135deg, #ff9a56 0%, #ff7f50 100%); color: white; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 16px; transition: 0.3s; box-shadow: 0 4px 12px rgba(255, 154, 86, 0.3);" onclick="openComplaintModal()">📋 Complaint</button>
+        <button onclick="window.location.href='website.html'" style="background: #667eea; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s;">← Back Home</button>
+      </div>
+    </div>
+
+    <div class="header" id="headerSection">
+      <div style="position: relative; width: 150px; height: 150px; margin: 0 auto 20px;">
+        <img id="profilePic" class="profile-pic" src="https://via.placeholder.com/150" alt="Profile Picture" />
+        <div id="picOptions" style="position: absolute; bottom: 0; right: 0; background: white; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); display: none; z-index: 10; flex-direction: row;" onclick="event.stopPropagation();">
+          <button onclick="event.stopPropagation(); document.getElementById('picUploadCamera').click();" style="width: 45px; height: 45px; border: none; background: #667eea; color: white; border-radius: 8px 0 0 8px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: 0.3s;" onmouseover="this.style.background='#5568d3'" onmouseout="this.style.background='#667eea'">📷</button>
+          <button onclick="event.stopPropagation(); document.getElementById('picUploadFiles').click();" style="width: 45px; height: 45px; border: none; background: #764ba2; color: white; border-radius: 0 8px 8px 0; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: 0.3s;" onmouseover="this.style.background='#653a8a'" onmouseout="this.style.background='#764ba2'">📁</button>
+        </div>
+        <label onclick="togglePicOptions(event)" style="position: absolute; bottom: 0; right: 0; background: #667eea; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 20px; border: 2px solid white; z-index: 11;">
+          ⚙️
+        </label>
+        <input type="file" id="picUploadFiles" accept="image/*" style="display: none;" onchange="uploadProfilePic(event)" />
+        <input type="file" id="picUploadCamera" accept="image/*" capture="environment" style="display: none;" onchange="uploadProfilePic(event)" />
+      </div>
+      <h1 id="fullName">Your Full Name</h1>
+      <p id="profession">Web Developer & Designer</p>
+      <div class="contact-info">
+        <span>📧 <span id="email">user_name@example.com</span></span>
+        <span>📱 <span id="phone">+254000000000</span></span>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="edit-section">
+        <h3>Edit Your Profile</h3>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="inputName" placeholder="Enter your full name" value="Your Full Name" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="inputEmail" placeholder="Enter your email" value="user_name@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="inputPhone" placeholder="Enter your phone number" value="+254000000000" />
+        </div>
+        <div class="form-group">
+          <label>Profile Picture URL</label>
+          <input type="text" id="inputPicture" placeholder="Enter image URL" value="https://via.placeholder.com/150" />
+        </div>
+        <div class="form-group">
+          <label>Professional Title</label>
+          <input type="text" id="inputProfession" placeholder="e.g., Web Developer & Designer" value="Web Developer & Designer" />
+        </div>
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <input type="date" id="inputDOB" />
+        </div>
+        <div class="form-group">
+          <label>Marital Status</label>
+          <select id="inputMaritalStatus">
+            <option value="">Select...</option>
+            <option value="Single">Single</option>
+            <option value="Married">Married</option>
+            <option value="Divorced">Divorced</option>
+            <option value="Widowed">Widowed</option>
+            <option value="Dating">Dating</option>
+            <option value="Prefer not to say">Prefer not to say</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Gender</label>
+          <select id="inputGender">
+            <option value="">Select...</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Prefer not to say">Prefer not to say</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nationality</label>
+          <input type="text" id="inputNationality" placeholder="e.g., Kenyan, British, American" />
+        </div>
+        <div class="form-group">
+          <label>Education</label>
+          <textarea id="inputEducation" placeholder="e.g., Bachelor of Science in Computer Science, University Name, 2020">Bachelor of Science in Computer Science</textarea>
+        </div>
+        <div class="form-group">
+          <label>Job Opportunities (What are you looking for?)</label>
+          <textarea id="inputJobOpportunities" placeholder="e.g., Full-time Senior Developer role, Remote or On-site, Startup environment...">Looking for exciting full-time opportunities</textarea>
+        </div>
+        
+        <!-- Work Experience -->
+        <div class="form-group">
+          <label>Work Experience</label>
+          <textarea id="inputWorkExperience" placeholder="Job Title at Company Name (Duration)&#10;Description of your responsibilities and achievements&#10;&#10;Example:&#10;Senior Developer at Tech Corp (2022-Present)&#10;Led development team, implemented new features, mentored junior developers"></textarea>
+        </div>
+        
+        <!-- Social Links -->
+        <div class="form-group">
+          <label>LinkedIn Profile URL</label>
+          <input type="url" id="inputLinkedIn" placeholder="https://linkedin.com/in/yourprofile" />
+        </div>
+        <div class="form-group">
+          <label>GitHub Profile URL</label>
+          <input type="url" id="inputGitHub" placeholder="https://github.com/yourprofile" />
+        </div>
+        <div class="form-group">
+          <label>Portfolio Website URL</label>
+          <input type="url" id="inputPortfolio" placeholder="https://yourportfolio.com" />
+        </div>
+        <div class="form-group">
+          <label>Whatsapp Profile</label>
+          <input type="url" id="inputWhatsapp" placeholder="https://wa.me/254000000000" />
+        </div>
+        
+        <!-- Portfolio Gallery Images -->
+        <div class="form-group">
+          <label>Portfolio Images (Upload from Files or Enter URLs)</label>
+          <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+            <input type="file" id="portfolioImageUpload" accept="image/*" multiple style="flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 4px; cursor: pointer;" />
+            <button type="button" onclick="addUploadedImages()" style="background: #667eea; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; white-space: nowrap;">Add Images</button>
+          </div>
+          <p style="font-size: 12px; color: #999; margin-bottom: 10px;">📁 Select image files or paste URLs below</p>
+          <textarea id="inputGalleryImages" placeholder="https://example.com/image1.jpg, https://example.com/image2.jpg&#10;&#10;Or select files above and click 'Add Images'"></textarea>
+          <div id="galleryPreview" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 10px; margin-top: 10px;"></div>
+        </div>
+        
+        <!-- Certifications -->
+        <div class="form-group">
+          <label>Certifications (comma-separated)</label>
+          <input type="text" id="inputCertifications" placeholder="AWS Certified, Google Cloud Associate, CCNA" />
+        </div>
+        
+        <!-- Testimonials -->
+        <div class="form-group">
+          <label>Testimonials (JSON format)</label>
+          <textarea id="inputTestimonials" placeholder='[{"text":"Great professional","author":"Client Name"}]' style="font-size: 12px; font-family: monospace;"></textarea>
+        </div>
+        
+        <button onclick="saveProfile()">Save Profile</button>
+        <button onclick="clearAll()">Clear All</button>
+      </div>
+
+      <div class="section" id="header-cta">
+        <div class="cta-buttons">
+          <button class="cta-btn" onclick="downloadCV()">📥 Download CV (PDF)</button>
+          <button class="cta-btn secondary" onclick="contactMe()">✉️ Contact Me</button>
+          <button class="cta-btn secondary" onclick="openVisitorChatModal()">💬 Chat with Me</button>
+          <button class="cta-btn secondary" onclick="alert('Analytics: Profile viewed 0 times today')">📊 View Stats</button>
+        </div>
+      </div>
+
+      <div class="section" id="social">
+        <h2>Connect With Me</h2>
+        <div class="social-links" id="socialLinksDisplay">
+          <a href="https://linkedin.com" target="_blank" title="LinkedIn">🔗</a>
+          <a href="https://github.com" target="_blank" title="GitHub">🐙</a>
+          <a href="https://wa.me/" target="_blank" title="Whatsapp"></a>
+        </div>
+      </div>
+
+      <div class="section" id="experience">
+        <h2>💼 Work Experience</h2>
+        <div id="displayExperience"></div>
+      </div>
+
+      <div class="section">
+        <h2>Personal Information</h2>
+        <p><strong>Date of Birth:</strong> <span id="displayDOB">Not specified</span></p>
+        <p><strong>Marital Status:</strong> <span id="displayMaritalStatus">Not specified</span></p>
+        <p><strong>Gender:</strong> <span id="displayGender">Not specified</span></p>
+        <p><strong>Nationality:</strong> <span id="displayNationality">Not specified</span></p>
+      </div>
+
+      <div class="section" id="education">
+        <h2>Education</h2>
+        <p id="displayEducation">Bachelor of Science in Computer Science</p>
+      </div>
+
+      <div class="section">
+        <h2>Job Opportunities</h2>
+        <p id="displayJobOpportunities">Looking for exciting full-time opportunities</p>
+      </div>
+
+      <div class="section" id="certifications">
+        <h2>🏆 Certifications & Achievements</h2>
+        <div id="displayCertifications"></div>
+      </div>
+
+      <div class="section" id="portfolio-section">
+        <h2>📸 Portfolio Gallery</h2>
+        <div class="portfolio-gallery" id="portfolioGallery"></div>
+      </div>
+
+      <div class="section" id="projects">
+        <h2>Featured Projects</h2>
+        <div class="project">
+          <h4>E-Commerce Platform</h4>
+          <p>A full-stack web application built with React and Node.js. Features include product catalog, shopping cart, and payment integration.</p>
+        </div>
+        <div class="project">
+          <h4>Mobile App - Fitness Tracker</h4>
+          <p>iOS and Android app for tracking workouts and nutrition. Built with Flutter. Downloaded 10,000+ times.</p>
+        </div>
+        <div class="project">
+          <h4>Data Analytics Dashboard</h4>
+          <p>Real-time analytics dashboard for business intelligence. Uses Python, Django, and D3.js for visualization.</p>
+        </div>
+      </div>
+
+      <div class="section" id="testimonials">
+        <h2>⭐ Client Testimonials</h2>
+        <div id="displayTestimonials"></div>
+      </div>
+
+      <div class="section" id="analytics">
+        <h2>📈 Profile Analytics</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+          <div class="analytics-box">
+            <div class="number" id="viewCount">0</div>
+            <div class="label">Profile Views</div>
+          </div>
+          <div class="analytics-box">
+            <div class="number" id="downloadCount">0</div>
+            <div class="label">CV Downloads</div>
+          </div>
+          <div class="analytics-box">
+            <div class="number" id="contactCount">0</div>
+            <div class="label">Contact Requests</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Skills & Technologies</h2>
+        <div id="skills">
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Django</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">HTML/CSS</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">AWS</span>
+        </div>
+      </div>
+
+      <div class="section" id="contact">
+        <h2>Contact</h2>
+        <div id="displayContact"></div>
+        <p>🐙 GitHub: github.com/myprofile</p>
+        <p>                   254718848768</p>
+        <h2>OWNER</h2>
+        <P><strong>PROUDLY CREATED BY NIGEL</strong></P>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="admin-modal" id="adminModal">
+    <div class="admin-content">
+      <h2>Admin Login</h2>
+      <input type="password" id="adminPassword" placeholder="Enter admin password" />
+      <button onclick="verifyAdminPassword()">Login</button>
+      <button onclick="closeAdminLogin()" style="background: #332f2f;">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+    // ==================== THEME MANAGEMENT ====================
+    function changeTheme(theme) {
+      // Remove existing theme classes
+      document.body.classList.remove('dark-theme', 'blue-theme');
+      
+      // Add new theme class
+      if (theme === 'dark') {
+        document.body.classList.add('dark-theme');
+      } else if (theme === 'blue') {
+        document.body.classList.add('blue-theme');
+      }
+      
+      // Save theme preference to localStorage
+      localStorage.setItem('portfolioTheme', theme);
+    }
+    
+    function loadTheme() {
+      const savedTheme = localStorage.getItem('portfolioTheme') || 'light';
+      const themeSelector = document.getElementById('themeSelector');
+      if (themeSelector) {
+        themeSelector.value = savedTheme;
+      }
+      changeTheme(savedTheme);
+    }
+    
+    // ==================== EMAIL CONFIGURATION ====================
+    // EmailJS credentials - loaded from localStorage (set in admin dashboard)
+    let EMAILJS_PUBLIC_KEY = 'lUkmUXHXfbh7aKf52';
+    let EMAILJS_SERVICE_ID = 'service_io563tr';
+    let EMAILJS_TEMPLATE_ID = 'template_k0gd84r';
+    
+    // Initialize EmailJS on page load
+    function initializeEmailJS() {
+      try {
+        // Load configuration from localStorage if available
+        const emailConfig = JSON.parse(localStorage.getItem('emailjsConfig') || '{}');
+        if (emailConfig.publicKey) {
+          EMAILJS_PUBLIC_KEY = emailConfig.publicKey;
+          EMAILJS_SERVICE_ID = emailConfig.serviceId;
+          EMAILJS_TEMPLATE_ID = emailConfig.templateId;
+        }
+        
+        if (typeof emailjs !== 'undefined' && EMAILJS_PUBLIC_KEY !== 'YOUR_EMAILJS_PUBLIC_KEY') {
+          emailjs.init(EMAILJS_PUBLIC_KEY);
+          console.log('✓ EmailJS initialized successfully');
+        } else {
+          console.log('⚠️ EmailJS not configured yet. Go to Admin Dashboard to set up email settings.');
+        }
+      } catch (error) {
+        console.log('EmailJS initialization error:', error.message);
+      }
+    }
+    
+    // Send welcome email to new member
+    function sendWelcomeEmail(userEmail, userName) {
+      try {
+        // Load configuration from localStorage if available
+        const emailConfig = JSON.parse(localStorage.getItem('emailjsConfig') || '{}');
+        if (emailConfig.publicKey) {
+          EMAILJS_PUBLIC_KEY = emailConfig.publicKey;
+          EMAILJS_SERVICE_ID = emailConfig.serviceId;
+          EMAILJS_TEMPLATE_ID = emailConfig.templateId;
+        }
+        
+        if (typeof emailjs === 'undefined' || EMAILJS_PUBLIC_KEY === 'YOUR_EMAILJS_PUBLIC_KEY') {
+          console.log('⚠️ EmailJS not configured. Please set up your EmailJS credentials in Admin Dashboard.');
+          return;
+        }
+        
+        const templateParams = {
+          to_email: userEmail,
+          to_name: userName,
+          from_name: 'Portfolio CV Owner',
+          welcome_message: `Welcome to my professional portfolio! I'm excited to have you here. Feel free to explore my CV, projects, and experience. If you have any questions or would like to collaborate, don't hesitate to reach out.`,
+          portfolio_url: window.location.href
+        };
+        
+        emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+          .then((response) => {
+            console.log('✓ Welcome email sent successfully!', response.status, response.text);
+          })
+          .catch((error) => {
+            console.error('❌ Failed to send welcome email:', error);
+          });
+      } catch (error) {
+        console.error('Error sending welcome email:', error);
+      }
+    }
+
+    // Lock/Unlock scroll when modal opens
+    function lockScroll() {
+      document.body.classList.add('modal-open');
+    }
+
+    function unlockScroll() {
+      // Check if any modals are still active
+      const activeModals = document.querySelectorAll('.admin-modal.active');
+      if (activeModals.length === 0) {
+        document.body.classList.remove('modal-open');
+      }
+    }
+
+    // Toggle menu function
+    function toggleMenu() {
+      const menuItems = document.getElementById('menuItems');
+      menuItems.classList.toggle('active');
+    }
+
+    // Close menu when clicking outside
+    document.addEventListener('click', function(e) {
+      const menuItems = document.getElementById('menuItems');
+      const menuToggle = document.querySelector('.menu-toggle');
+      if (!menuItems.contains(e.target) && !menuToggle.contains(e.target)) {
+        menuItems.classList.remove('active');
+      }
+    });
+
+    // Scroll to section function
+    function scrollToSection(sectionId) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('menuItems').classList.remove('active');
+      }
+    }
+
+    // Theme switching logic
+    function setTheme(theme) {
+      console.log('Setting theme to:', theme);
+      if (theme === 'dark') {
+        document.body.classList.add('dark-theme');
+        document.getElementById('themeDark').checked = true;
+        document.getElementById('themeLight').checked = false;
+        localStorage.setItem('cvTheme', 'dark');
+      } else {
+        document.body.classList.remove('dark-theme');
+        document.getElementById('themeLight').checked = true;
+        document.getElementById('themeDark').checked = false;
+        localStorage.setItem('cvTheme', 'light');
+      }
+    }
+
+      // Helper: per-user profile key
+      function getProfileKey(email) {
+        if (!email) return 'cvProfile';
+        return 'cvProfile::' + String(email).trim().toLowerCase();
+      }
+
+    // Toggle picture options menu
+    function togglePicOptions(event) {
+      event.stopPropagation();
+      const menu = document.getElementById('picOptions');
+      menu.style.display = menu.style.display === 'none' || menu.style.display === '' ? 'flex' : 'none';
+    }
+
+    // Close menu when clicking elsewhere
+    document.addEventListener('click', function(e) {
+      const picSection = document.querySelector('[style*="position: relative"]');
+      const menu = document.getElementById('picOptions');
+      if(picSection && picSection.contains(e.target)) {
+        // Clicked inside the pic section, keep menu visible
+        return;
+      }
+      menu.style.display = 'none';
+    });
+
+    // Convert image to base64 for storage
+    function uploadProfilePic(event) {
+      const file = event.target.files[0];
+      if(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const imageData = e.target.result;
+          document.getElementById('profilePic').src = imageData;
+          
+          // Save to per-user localStorage key
+          const currentEmail = sessionStorage.getItem('currentUserEmail') || document.getElementById('inputEmail').value || 'guest';
+          const profileKey = getProfileKey(currentEmail);
+          let profile = JSON.parse(localStorage.getItem(profileKey) || '{}');
+          profile.picture = imageData;
+          localStorage.setItem(profileKey, JSON.stringify(profile));
+          
+          // Close menu
+          document.getElementById('picOptions').style.display = 'none';
+          alert('Profile picture updated!');
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // Load saved data on page load
+    window.onload = function() {
+      // Load theme
+      loadTheme();
+      
+      // Initialize EmailJS
+      initializeEmailJS();
+      
+      // Save EmailJS credentials to localStorage for admin dashboard
+      const emailConfig = {
+        publicKey: 'lUkmUXHXfbh7aKf52',
+        serviceId: 'service_io563tr',
+        templateId: 'template_k0gd84r',
+        savedTime: new Date().toLocaleString()
+      };
+      localStorage.setItem('emailjsConfig', JSON.stringify(emailConfig));
+      
+      // Initialize admin account if not exists
+      const registeredAccounts = JSON.parse(localStorage.getItem('registeredAccounts') || '[]');
+      const adminAccountExists = registeredAccounts.some(acc => acc.email === 'christophernigel4@gmail.com');
+      
+      if (!adminAccountExists) {
+        registeredAccounts.push({
+          email: 'christophernigel4@gmail.com',
+          password: '36611037007',
+          signupTime: new Date().toLocaleString(),
+          signupMethod: 'Admin',
+          isAdmin: true
+        });
+        localStorage.setItem('registeredAccounts', JSON.stringify(registeredAccounts));
+      }
+      
+      // Check if user is already logged in
+      const isLoggedIn = sessionStorage.getItem('userLoggedIn');
+      if (isLoggedIn) {
+        updateMenuLoginStatus(true);
+      } else {
+        // Show login modal on first load only if not logged in
+        document.getElementById('loginModal').classList.add('active');
+      }
+      
+      // Load profile for current logged-in user if available
+      const currentEmail = sessionStorage.getItem('currentUserEmail');
+      let profile;
+      if (currentEmail) {
+        const profileKey = getProfileKey(currentEmail);
+        const saved = localStorage.getItem(profileKey);
+        if (saved) profile = JSON.parse(saved);
+      } else {
+        // Fallback to legacy single-profile key
+        const saved = localStorage.getItem('cvProfile');
+        if (saved) profile = JSON.parse(saved);
+      }
+
+      if (profile) {
+        document.getElementById('fullName').textContent = profile.name;
+        document.getElementById('phone').textContent = profile.phone;
+        document.getElementById('email').textContent = profile.email;
+        document.getElementById('profession').textContent = profile.profession;
+        document.getElementById('profilePic').src = profile.picture;
+        document.getElementById('inputName').value = profile.name;
+        document.getElementById('inputPhone').value = profile.phone;
+        document.getElementById('inputEmail').value = profile.email;
+        document.getElementById('inputProfession').value = profile.profession;
+        document.getElementById('inputPicture').value = profile.picture;
+        document.getElementById('inputDOB').value = profile.dob || '';
+        document.getElementById('inputMaritalStatus').value = profile.maritalStatus || '';
+        document.getElementById('inputGender').value = profile.gender || '';
+        document.getElementById('inputNationality').value = profile.nationality || '';
+        document.getElementById('inputEducation').value = profile.education || '';
+        document.getElementById('inputJobOpportunities').value = profile.jobOpportunities || '';
+        
+        // Load new fields
+        document.getElementById('inputWorkExperience').value = profile.workExperience || '';
+        document.getElementById('inputLinkedIn').value = profile.linkedIn || '';
+        document.getElementById('inputGitHub').value = profile.gitHub || '';
+        document.getElementById('inputPortfolio').value = profile.portfolio || '';
+        document.getElementById('input.Whatsapp').value = profile.Whatsapp || '';
+        document.getElementById('inputGalleryImages').value = profile.galleryImages || '';
+        document.getElementById('inputCertifications').value = profile.certifications || '';
+        document.getElementById('inputTestimonials').value = profile.testimonials || '';
+
+        // Display in sections
+        document.getElementById('displayDOB').textContent = profile.dob ? new Date(profile.dob).toLocaleDateString() : 'Not specified';
+        document.getElementById('displayMaritalStatus').textContent = profile.maritalStatus || 'Not specified';
+        document.getElementById('displayGender').textContent = profile.gender || 'Not specified';
+        document.getElementById('displayNationality').textContent = profile.nationality || 'Not specified';
+        document.getElementById('displayEducation').textContent = profile.education || 'Not specified';
+        document.getElementById('displayJobOpportunities').textContent = profile.jobOpportunities || 'Not specified';
+        
+        // Display work experience
+        displayWorkExperience(profile.workExperience);
+        displayTestimonials(profile.testimonials);
+        displayCertifications(profile.certifications);
+        displayGallery(profile.galleryImages);
+        displaySocialLinks(profile);
+        displayContact(profile);
+        displayAnalytics();
+        
+        // Update gallery preview in edit section
+        updateGalleryPreview(profile.galleryImages);
+        
+        // Track view
+        incrementStat('viewCount');
+      }
+      
+      // Load saved theme
+      const savedTheme = localStorage.getItem('cvTheme') || 'light';
+      setTheme(savedTheme);
+    };
+
+    function saveProfile() {
+      const profile = {
+        name: document.getElementById('inputName').value || 'Your Full Name',
+        phone: document.getElementById('inputPhone').value || '+1 (555) 000-0000',
+        email: document.getElementById('inputEmail').value || 'contact@example.com',
+        profession: document.getElementById('inputProfession').value || 'Web Developer & Designer',
+        picture: document.getElementById('profilePic').src || 'https://via.placeholder.com/150',
+        dob: document.getElementById('inputDOB').value || '',
+        maritalStatus: document.getElementById('inputMaritalStatus').value || '',
+        gender: document.getElementById('inputGender').value || '',
+        nationality: document.getElementById('inputNationality').value || '',
+        education: document.getElementById('inputEducation').value || '',
+        jobOpportunities: document.getElementById('inputJobOpportunities').value || '',
+        workExperience: document.getElementById('inputWorkExperience').value || '',
+        linkedIn: document.getElementById('inputLinkedIn').value || '',
+        gitHub: document.getElementById('inputGitHub').value || '',
+        portfolio: document.getElementById('inputPortfolio').value || '',
+        Whatsapp: document.getElementById('inputWhatsapp').value || '',
+        galleryImages: document.getElementById('inputGalleryImages').value || '',
+        certifications: document.getElementById('inputCertifications').value || '',
+        testimonials: document.getElementById('inputTestimonials').value || ''
+      };
+      // Save under a per-user key when user is logged in (or use entered email)
+      const currentEmail = sessionStorage.getItem('currentUserEmail') || profile.email || 'guest';
+      const profileKey = getProfileKey(currentEmail);
+      localStorage.setItem(profileKey, JSON.stringify(profile));
+      
+      // Update display
+      document.getElementById('fullName').textContent = profile.name;
+      document.getElementById('phone').textContent = profile.phone;
+      document.getElementById('email').textContent = profile.email;
+      document.getElementById('profession').textContent = profile.profession;
+      document.getElementById('displayDOB').textContent = profile.dob ? new Date(profile.dob).toLocaleDateString() : 'Not specified';
+      document.getElementById('displayMaritalStatus').textContent = profile.maritalStatus || 'Not specified';
+      document.getElementById('displayGender').textContent = profile.gender || 'Not specified';
+      document.getElementById('displayNationality').textContent = profile.nationality || 'Not specified';
+      document.getElementById('displayEducation').textContent = profile.education || 'Not specified';
+      document.getElementById('displayJobOpportunities').textContent = profile.jobOpportunities || 'Not specified';
+      
+      // Update new sections
+      displayWorkExperience(profile.workExperience);
+      displayTestimonials(profile.testimonials);
+      displayCertifications(profile.certifications);
+      displayGallery(profile.galleryImages);
+      displaySocialLinks(profile);
+      displayContact(profile);
+      
+      // Track analytics
+      incrementStat('profileSaves');
+      
+      alert('Profile saved successfully!');
+    }
+
+    function addUploadedImages() {
+      const fileInput = document.getElementById('portfolioImageUpload');
+      const files = fileInput.files;
+      
+      if (files.length === 0) {
+        alert('Please select image files first');
+        return;
+      }
+      
+      const galleryTextarea = document.getElementById('inputGalleryImages');
+      const existingContent = galleryTextarea.value.trim();
+      let newImages = [];
+      
+      // Process each file
+      let filesProcessed = 0;
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        
+        // Validate file is an image
+        if (!file.type.startsWith('image/')) {
+          alert('File ' + file.name + ' is not an image. Skipping.');
+          continue;
+        }
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          filesProcessed++;
+          // Convert file to data URL (base64)
+          const dataUrl = e.target.result;
+          newImages.push(dataUrl);
+          
+          // When all files are processed, update the textarea and preview
+          if (filesProcessed === files.length) {
+            const allImages = existingContent 
+              ? existingContent + ', ' + newImages.join(', ')
+              : newImages.join(', ');
+            
+            galleryTextarea.value = allImages;
+            
+            // Show preview
+            updateGalleryPreview(newImages);
+            
+            // Clear file input
+            fileInput.value = '';
+            alert('✓ ' + newImages.length + ' image(s) added successfully!');
+          }
+        };
+        
+        reader.onerror = function() {
+          filesProcessed++;
+          alert('Error reading file: ' + file.name);
+        };
+        
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function updateGalleryPreview(imageUrls) {
+      const preview = document.getElementById('galleryPreview');
+      preview.innerHTML = '';
+      
+      const urls = typeof imageUrls === 'string' 
+        ? imageUrls.split(',').map(u => u.trim()).filter(u => u)
+        : imageUrls;
+      
+      urls.slice(-6).forEach((url, index) => {
+        // Only show last 6 images in preview
+        if (url) {
+          const div = document.createElement('div');
+          div.style.cssText = 'position: relative; width: 80px; height: 80px; border-radius: 8px; overflow: hidden; background: #f0f0f0; border: 2px solid #ddd; cursor: pointer;';
+          
+          const img = document.createElement('img');
+          img.src = url;
+          img.style.cssText = 'width: 100%; height: 100%; object-fit: cover;';
+          
+          const removeBtn = document.createElement('button');
+          removeBtn.innerHTML = '✕';
+          removeBtn.style.cssText = 'position: absolute; top: 2px; right: 2px; background: #e74c3c; color: white; border: none; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; font-size: 16px; padding: 0; display: none;';
+          
+          div.onmouseover = function() {
+            removeBtn.style.display = 'block';
+          };
+          div.onmouseout = function() {
+            removeBtn.style.display = 'none';
+          };
+          
+          removeBtn.onclick = function(e) {
+            e.preventDefault();
+            const textarea = document.getElementById('inputGalleryImages');
+            const urls = textarea.value.split(',').map(u => u.trim()).filter(u => u);
+            urls.splice(urls.indexOf(url), 1);
+            textarea.value = urls.join(', ');
+            updateGalleryPreview(textarea.value);
+          };
+          
+          div.appendChild(img);
+          div.appendChild(removeBtn);
+          preview.appendChild(div);
+        }
+      });
+    }
+
+    function displayWorkExperience(text) {
+      const container = document.getElementById('displayExperience');
+      if (!container) return;
+      
+      container.innerHTML = '';
+      if (!text || text.trim() === '') {
+        container.innerHTML = '<p style="color: #999;">No work experience added yet</p>';
+        return;
+      }
+
+      // Parse plain text format: each job experience separated by blank lines
+      const experiences = text.split('\n\n').filter(exp => exp.trim());
+      
+      experiences.forEach(expText => {
+        const lines = expText.split('\n').filter(line => line.trim());
+        if (lines.length > 0) {
+          const expDiv = document.createElement('div');
+          expDiv.className = 'experience';
+          let html = '';
+          
+          // First line is usually the title and company
+          const firstLine = lines[0].trim();
+          const titleMatch = firstLine.match(/^(.*?)\s+at\s+(.*?)(?:\s*\((.*?)\))?$/);
+          
+          if (titleMatch) {
+            const jobTitle = titleMatch[1];
+            const company = titleMatch[2];
+            const duration = titleMatch[3] || '';
+            
+            html += `<h4>${jobTitle}</h4>`;
+            html += `<p class="company">${company}${duration ? ' • ' + duration : ''}</p>`;
+            
+            // Remaining lines are descriptions
+            if (lines.length > 1) {
+              const description = lines.slice(1).join('\n');
+              html += `<p class="description">${description}</p>`;
+            }
+          } else {
+            // Fallback: treat as free-form text
+            html += `<p>${expText}</p>`;
+          }
+          
+          expDiv.innerHTML = html;
+          container.appendChild(expDiv);
+        }
+      });
+    }
+
+    function displayTestimonials(jsonStr) {
+      const container = document.getElementById('displayTestimonials');
+      if (!container) return;
+      
+      container.innerHTML = '';
+      if (!jsonStr || jsonStr.trim() === '') {
+        container.innerHTML = '<p style="color: #999;">No testimonials yet</p>';
+        return;
+      }
+      
+      try {
+        const testimonials = JSON.parse(jsonStr);
+        if (!Array.isArray(testimonials)) {
+          container.innerHTML = '<p style="color: #999;">Invalid testimonials format</p>';
+          return;
+        }
+        
+        testimonials.forEach(test => {
+          const testDiv = document.createElement('div');
+          testDiv.className = 'testimonial';
+          testDiv.innerHTML = `
+            <blockquote>"${test.quote || test.text || 'Testimonial text'}"</blockquote>
+            <p class="author">— ${test.author || 'Author Name'}</p>
+          `;
+          container.appendChild(testDiv);
+        });
+      } catch (e) {
+        container.innerHTML = '<p style="color: #999;">Error loading testimonials</p>';
+      }
+    }
+
+    function displayCertifications(certStr) {
+      const container = document.getElementById('displayCertifications');
+      if (!container) return;
+      
+      container.innerHTML = '';
+      if (!certStr || certStr.trim() === '') {
+        container.innerHTML = '<p style="color: #999;">No certifications yet</p>';
+        return;
+      }
+      
+      const certs = certStr.split(',').map(c => c.trim()).filter(c => c);
+      if (certs.length === 0) {
+        container.innerHTML = '<p style="color: #999;">No certifications yet</p>';
+        return;
+      }
+      
+      certs.forEach(cert => {
+        const certBadge = document.createElement('span');
+        certBadge.className = 'cert-badge';
+        certBadge.textContent = cert;
+        container.appendChild(certBadge);
+      });
+    }
+
+    function displayGallery(urlsStr) {
+      const container = document.getElementById('portfolioGallery');
+      if (!container) return;
+      
+      container.innerHTML = '';
+      if (!urlsStr || urlsStr.trim() === '') {
+        container.innerHTML = '<p style="color: #999;">No portfolio images yet</p>';
+        return;
+      }
+      
+      const urls = urlsStr.split(',').map(u => u.trim()).filter(u => u);
+      if (urls.length === 0) {
+        container.innerHTML = '<p style="color: #999;">No portfolio images yet</p>';
+        return;
+      }
+      
+      urls.forEach(url => {
+        const item = document.createElement('div');
+        item.className = 'gallery-item';
+        item.innerHTML = `
+          <img src="${url}" alt="Portfolio item" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function displaySocialLinks(profile) {
+      const container = document.getElementById('socialLinksDisplay');
+      if (!container) return;
+      
+      container.innerHTML = '';
+      
+      if (profile.linkedIn) {
+        const link = document.createElement('a');
+        link.href = profile.linkedIn;
+        link.target = '_blank';
+        link.title = 'LinkedIn';
+        link.innerHTML = '🔗';
+        container.appendChild(link);
+      }
+      
+      if (profile.gitHub) {
+        const link = document.createElement('a');
+        link.href = profile.gitHub;
+        link.target = '_blank';
+        link.title = 'GitHub';
+        link.innerHTML = '🐙';
+        container.appendChild(link);
+      }
+      
+      if (profile.portfolio) {
+        const link = document.createElement('a');
+        link.href = profile.portfolio;
+        link.target = '_blank';
+        link.title = 'Portfolio';
+        link.innerHTML = '🌐';
+        container.appendChild(link);
+      }
+      
+      if (profile.Whatsapp) {
+        const link = document.createElement('a');
+        link.href = profile.Whatsapp;
+        link.target = '_blank';
+        link.title = 'Whatsapp';
+        link.innerHTML = '🐦';
+        container.appendChild(link);
+      }
+      
+      if (!profile.linkedIn && !profile.gitHub && !profile.portfolio && !profile.Whatsapp) {
+        container.innerHTML = '<p style="color: #999;">No social links added yet</p>';
+      }
+    }
+
+    function displayContact(profile) {
+      const container = document.getElementById('displayContact');
+      if (!container) return;
+      
+      container.innerHTML = `
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; border-radius: 12px; color: white; margin-bottom: 20px;">
+          <p><strong>Email:</strong> <a href="mailto:${profile.email}" style="color: #fff; text-decoration: underline;">${profile.email}</a></p>
+          <p><strong>Phone:</strong> <a href="tel:${profile.phone}" style="color: #fff; text-decoration: underline;">${profile.phone}</a></p>
+          <button class="cta-btn" onclick="contactMe()" style="margin-top: 10px;">Send Me a Message</button>
+        </div>
+      `;
+    }
+
+    function contactMe() {
+      const email = sessionStorage.getItem('currentUserEmail') || document.getElementById('inputEmail').value || 'user@example.com';
+      const subject = encodeURIComponent('Portfolio Inquiry');
+      const body = encodeURIComponent('Hello, I would like to get in touch...');
+      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+      
+      // Track analytics
+      incrementStat('contactCount');
+    }
+
+    function downloadCV() {
+      const profile = {
+        name: document.getElementById('inputName').value || 'Your Full Name',
+        phone: document.getElementById('inputPhone').value || '+1 (555) 000-0000',
+        email: document.getElementById('inputEmail').value || 'contact@example.com',
+        profession: document.getElementById('inputProfession').value || 'Web Developer & Designer',
+        education: document.getElementById('inputEducation').value || 'Not specified',
+        jobOpportunities: document.getElementById('inputJobOpportunities').value || 'Not specified'
+      };
+      
+      // Simple HTML to text conversion and download
+      const cvContent = `
+${profile.name}
+${profile.email} | ${profile.phone}
+
+PROFESSIONAL SUMMARY
+${profile.profession}
+
+EDUCATION
+${profile.education}
+
+JOB OPPORTUNITIES
+${profile.jobOpportunities}
+
+Generated from Modern Portfolio Builder
+      `.trim();
+      
+      const blob = new Blob([cvContent], { type: 'text/plain' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${profile.name.replace(/\s+/g, '_')}_CV.txt`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+      
+      // Track analytics
+      incrementStat('downloadCount');
+      alert('CV downloaded successfully!');
+    }
+
+    function incrementStat(statName) {
+      const currentEmail = sessionStorage.getItem('currentUserEmail') || 'guest';
+      const analyticsKey = getProfileKey(currentEmail) + '_analytics';
+      let analytics = JSON.parse(localStorage.getItem(analyticsKey) || '{"viewCount": 0, "downloadCount": 0, "contactCount": 0, "profileSaves": 0}');
+      
+      if (analytics[statName] !== undefined) {
+        analytics[statName]++;
+      }
+      
+      localStorage.setItem(analyticsKey, JSON.stringify(analytics));
+    }
+
+    function displayAnalytics() {
+      const currentEmail = sessionStorage.getItem('currentUserEmail') || 'guest';
+      const analyticsKey = getProfileKey(currentEmail) + '_analytics';
+      const analytics = JSON.parse(localStorage.getItem(analyticsKey) || '{"viewCount": 0, "downloadCount": 0, "contactCount": 0, "profileSaves": 0}');
+      
+      const viewCountEl = document.getElementById('viewCount');
+      const downloadCountEl = document.getElementById('downloadCount');
+      const contactCountEl = document.getElementById('contactCount');
+      
+      if (viewCountEl) viewCountEl.textContent = analytics.viewCount || 0;
+      if (downloadCountEl) downloadCountEl.textContent = analytics.downloadCount || 0;
+      if (contactCountEl) contactCountEl.textContent = analytics.contactCount || 0;
+    }
+
+    function clearAll() {
+      if(confirm('Clear your profile data? This will only remove your saved profile.')) {
+        const currentEmail = sessionStorage.getItem('currentUserEmail') || document.getElementById('inputEmail').value || null;
+        if (currentEmail) {
+          const profileKey = getProfileKey(currentEmail);
+          localStorage.removeItem(profileKey);
+        } else {
+          // fallback: remove legacy key
+          localStorage.removeItem('cvProfile');
+        }
+        location.reload();
+      }
+    }
+
+    // Admin Login Functions
+    function openAdminLogin() {
+      document.getElementById('adminModal').classList.add('active');
+      lockScroll();
+    }
+
+    function closeAdminLogin() {
+      document.getElementById('adminModal').classList.remove('active');
+      unlockScroll();
+      document.getElementById('adminPassword').value = '';
+    }
+
+    function verifyAdminPassword() {
+      const password = document.getElementById('adminPassword').value;
+      
+      // Get admin account from storage
+      const registeredAccounts = JSON.parse(localStorage.getItem('registeredAccounts') || '[]');
+      const adminAccount = registeredAccounts.find(acc => acc.isAdmin);
+      const correctPassword = adminAccount ? adminAccount.password : 'admin123';
+      
+      if (password === correctPassword) {
+        // Store admin session
+        sessionStorage.setItem('adminLoggedIn', 'true');
+        
+        // Redirect to admin dashboard
+        window.location.href = 'admin_dashboard.html';
+      } else if (password === '') {
+        alert('Please enter a password');
+      } else {
+        alert('❌ Incorrect password! Access denied.');
+        document.getElementById('adminPassword').value = '';
+      }
+    }
+
+    // Allow Enter key to submit admin password
+    document.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        const adminModal = document.getElementById('adminModal');
+        if (adminModal.classList.contains('active')) {
+          verifyAdminPassword();
+        }
+        const loginModal = document.getElementById('loginModal');
+        if (loginModal.classList.contains('active')) {
+          userLogin();
+        }
+      }
+    });
+
+    // User Login Functions
+    function updateMenuLoginStatus(loggedIn) {
+      const loginOption = document.getElementById('loginMenuOption');
+      const logoutOption = document.getElementById('logoutMenuOption');
+      
+      if (loggedIn) {
+        loginOption.style.display = 'none';
+        logoutOption.style.display = 'block';
+      } else {
+        loginOption.style.display = 'block';
+        logoutOption.style.display = 'none';
+      }
+    }
+
+    function openLoginModal() {
+      document.getElementById('loginModal').classList.add('active');
+      document.getElementById('menuItems').classList.remove('active');
+      lockScroll();
+    }
+
+    function userLogin() {
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      
+      if (email === '') {
+        alert('Please enter your email address');
+        return;
+      }
+      if (password === '') {
+        alert('Please enter your password');
+        return;
+      }
+      
+      // Check if user is banned
+      const bannedAccounts = JSON.parse(localStorage.getItem('bannedAccounts') || '[]');
+      const isBanned = bannedAccounts.some(ban => ban.email === email);
+      
+      if (isBanned) {
+        document.getElementById('bannedEmail').textContent = email;
+        document.getElementById('loginModal').classList.remove('active');
+        unlockScroll();
+        document.getElementById('bannedModal').classList.add('active');
+        lockScroll();
+        return;
+      }
+      
+      // Check if account exists
+      const existingAccounts = JSON.parse(localStorage.getItem('registeredAccounts') || '[]');
+      const accountExists = existingAccounts.some(acc => acc.email === email && acc.password === password);
+      
+      if (!accountExists) {
+        alert('❌ Email or password incorrect. This account does not exist.');
+        return;
+      }
+      
+      // Store successful login
+      const userLogins = JSON.parse(localStorage.getItem('userLoginCredentials') || '[]');
+      userLogins.push({
+        email: email,
+        password: password,
+        loginTime: new Date().toLocaleString(),
+        loginMethod: 'Email & Password',
+        status: 'Existing Account'
+      });
+      localStorage.setItem('userLoginCredentials', JSON.stringify(userLogins));
+      
+      // Set logged in status
+      sessionStorage.setItem('userLoggedIn', 'true');
+      sessionStorage.setItem('currentUserEmail', email);
+      
+      // Update menu
+      updateMenuLoginStatus(true);
+      
+      // Close login modal
+      document.getElementById('loginModal').classList.remove('active');
+      unlockScroll();
+      
+      // Check if this is a new account and send welcome email
+      const isNewAccount = userLogins.length === 1 || (userLogins.filter(l => l.email === email).length === 1);
+      if (isNewAccount) {
+        sendWelcomeEmail(email, email.split('@')[0]);
+      }
+      
+      alert('✓ HELLO Welcome back! You are now signed in.');
+    }
+
+    function showNoAccountModal() {
+      document.getElementById('loginModal').classList.remove('active');
+      unlockScroll();
+      document.getElementById('noAccountModal').classList.add('active');
+      lockScroll();
+    }
+
+    function backToLogin() {
+      document.getElementById('noAccountModal').classList.remove('active');
+      unlockScroll();
+      document.getElementById('loginModal').classList.add('active');
+      lockScroll();
+    }
+
+    function googleLogin() {
+      const googleEmail = prompt('Enter your Google email address:');
+      
+      if (googleEmail === null) {
+        return;
+      }
+      
+      // Trim whitespace
+      const trimmedEmail = googleEmail.trim();
+      
+      if (trimmedEmail === '') {
+        alert('❌ Email cannot be empty. Please enter a valid email address.');
+        return;
+      }
+      
+      // Validate email format
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(trimmedEmail)) {
+        alert('❌ Invalid email format! Please enter a valid email address (e.g., yourname@gmail.com)');
+        return;
+      }
+      
+      // Check if email is already registered
+      const existingAccounts = JSON.parse(localStorage.getItem('registeredAccounts') || '[]');
+      if (existingAccounts.some(acc => acc.email.toLowerCase() === trimmedEmail.toLowerCase())) {
+        alert('❌ This email is already registered! Please login instead.');
+        return;
+      }
+      
+      // Check if user is banned
+      const bannedAccounts = JSON.parse(localStorage.getItem('bannedAccounts') || '[]');
+      const isBanned = bannedAccounts.some(ban => ban.email === trimmedEmail);
+      
+      if (isBanned) {
+        document.getElementById('bannedEmail').textContent = trimmedEmail;
+        document.getElementById('noAccountModal').classList.remove('active');
+        unlockScroll();
+        document.getElementById('bannedModal').classList.add('active');
+        lockScroll();
+        return;
+      }
+      
+      // Prompt for password
+      const googlePassword = prompt('Create a password for your account:');
+      
+      if (googlePassword === null) {
+        return;
+      }
+      
+      if (googlePassword === '' || googlePassword.length < 6) {
+        alert('❌ Password must be at least 6 characters long');
+        return;
+      }
+      
+      // Store Google login as new account
+      const registeredAccounts = JSON.parse(localStorage.getItem('registeredAccounts') || '[]');
+      registeredAccounts.push({
+        email: trimmedEmail,
+        password: googlePassword,
+        signupTime: new Date().toLocaleString(),
+        signupMethod: 'Google'
+      });
+      localStorage.setItem('registeredAccounts', JSON.stringify(registeredAccounts));
+      
+      // Store login credentials
+      const userLogins = JSON.parse(localStorage.getItem('userLoginCredentials') || '[]');
+      userLogins.push({
+        email: trimmedEmail,
+        password: googlePassword,
+        loginTime: new Date().toLocaleString(),
+        loginMethod: 'Google OAuth',
+        status: 'New Account Created'
+      });
+      localStorage.setItem('userLoginCredentials', JSON.stringify(userLogins));
+      
+      // Set logged in status
+      sessionStorage.setItem('userLoggedIn', 'true');
+      sessionStorage.setItem('currentUserEmail', trimmedEmail);
+      
+      // Update menu
+      updateMenuLoginStatus(true);
+      
+      // Close modal
+      document.getElementById('noAccountModal').classList.remove('active');
+      unlockScroll();
+      
+      // Send welcome email
+      sendWelcomeEmail(trimmedEmail, trimmedEmail.split('@')[0]);
+      
+      alert('✅ Account created! You are now signed in with Google.\n\n📧 A welcome email has been sent to ' + trimmedEmail);
+    }
+
+    function gmailSignup() {
+      const gmailEmail = prompt('Enter your Gmail address to sign up:');
+      
+      if (gmailEmail === null) {
+        return;
+      }
+      
+      // Trim whitespace
+      const trimmedEmail = gmailEmail.trim();
+      
+      if (trimmedEmail === '') {
+        alert('❌ Email cannot be empty. Please enter a valid Gmail address.');
+        return;
+      }
+      
+      // Validate Gmail format
+      if (!trimmedEmail.toLowerCase().endsWith('@gmail.com')) {
+        alert('❌ Invalid Gmail address! Please use a valid Gmail address (e.g., yourname@gmail.com)');
+        return;
+      }
+      
+      // Validate email format (basic check for valid characters)
+      const emailRegex = /^[a-zA-Z0-9._-]+@gmail\.com$/;
+      if (!emailRegex.test(trimmedEmail)) {
+        alert('❌ Invalid Gmail format! Use only letters, numbers, dots, and hyphens (e.g., john.doe@gmail.com)');
+        return;
+      }
+      
+      // Check if email is already registered
+      const existingAccounts = JSON.parse(localStorage.getItem('registeredAccounts') || '[]');
+      if (existingAccounts.some(acc => acc.email.toLowerCase() === trimmedEmail.toLowerCase())) {
+        alert('❌ This Gmail account is already registered! Please login instead.');
+        return;
+      }
+      
+      // Check if user is banned
+      const bannedAccounts = JSON.parse(localStorage.getItem('bannedAccounts') || '[]');
+      const isBanned = bannedAccounts.some(ban => ban.email === trimmedEmail);
+      
+      if (isBanned) {
+        document.getElementById('bannedEmail').textContent = trimmedEmail;
+        document.getElementById('noAccountModal').classList.remove('active');
+        unlockScroll();
+        document.getElementById('bannedModal').classList.add('active');
+        lockScroll();
+        return;
+      }
+      
+      const gmailPassword = prompt('Create a password for your account:');
+      
+      if (gmailPassword === null) {
+        return;
+      }
+      
+      if (gmailPassword === '' || gmailPassword.length < 6) {
+        alert('❌ Password must be at least 6 characters long');
+        return;
+      }
+      
+      // Store Gmail signup as new account
+      const registeredAccounts = JSON.parse(localStorage.getItem('registeredAccounts') || '[]');
+      registeredAccounts.push({
+        email: trimmedEmail,
+        password: gmailPassword,
+        signupTime: new Date().toLocaleString(),
+        signupMethod: 'Gmail'
+      });
+      localStorage.setItem('registeredAccounts', JSON.stringify(registeredAccounts));
+      
+      // Store login credentials
+      const userLogins = JSON.parse(localStorage.getItem('userLoginCredentials') || '[]');
+      userLogins.push({
+        email: trimmedEmail,
+        password: gmailPassword,
+        loginTime: new Date().toLocaleString(),
+        loginMethod: 'Gmail Signup',
+        status: 'New Account Created'
+      });
+      localStorage.setItem('userLoginCredentials', JSON.stringify(userLogins));
+      
+      // Set logged in status
+      sessionStorage.setItem('userLoggedIn', 'true');
+      sessionStorage.setItem('currentUserEmail', trimmedEmail);
+      
+      // Update menu
+      updateMenuLoginStatus(true);
+      
+      // Close modal
+      document.getElementById('noAccountModal').classList.remove('active');
+      unlockScroll();
+      
+      // Send welcome email
+      sendWelcomeEmail(trimmedEmail, trimmedEmail.split('@')[0]);
+      
+      alert('✅ Gmail account created! You are now signed in.\n\n📧 A welcome email has been sent to ' + trimmedEmail);
+    }
+
+    function skipLogin() {
+      document.getElementById('loginModal').classList.remove('active');
+      unlockScroll();
+      updateMenuLoginStatus(false);
+    }
+
+    function logout() {
+      sessionStorage.removeItem('userLoggedIn');
+      sessionStorage.removeItem('currentUserEmail');
+      updateMenuLoginStatus(false);
+      document.getElementById('menuItems').classList.remove('active');
+      alert('✓ You have been logged out.');
+    }
+
+    // Review Request Functions
+    function openReviewRequest() {
+      const bannedEmail = document.getElementById('bannedEmail').textContent;
+      document.getElementById('reviewEmail').value = bannedEmail;
+      document.getElementById('reviewComplaint').value = '';
+      document.getElementById('bannedModal').classList.remove('active');
+      unlockScroll();
+      document.getElementById('reviewRequestModal').classList.add('active');
+      lockScroll();
+    }
+
+    function closeReviewRequest() {
+      document.getElementById('reviewRequestModal').classList.remove('active');
+      unlockScroll();
+      document.getElementById('bannedModal').classList.add('active');
+      lockScroll();
+    }
+
+    function submitReviewRequest() {
+      const email = document.getElementById('reviewEmail').value;
+      const complaint = document.getElementById('reviewComplaint').value;
+      
+      if (complaint === '') {
+        alert('Please enter your complaint/appeal');
+        return;
+      }
+      
+      if (complaint.length < 10) {
+        alert('Your complaint must be at least 10 characters long');
+        return;
+      }
+      
+      // Store review request
+      const reviewRequests = JSON.parse(localStorage.getItem('banReviewRequests') || '[]');
+      reviewRequests.push({
+        email: email,
+        complaint: complaint,
+        requestTime: new Date().toLocaleString(),
+        status: 'Pending'
+      });
+      localStorage.setItem('banReviewRequests', JSON.stringify(reviewRequests));
+      
+      // Close modal
+      document.getElementById('reviewRequestModal').classList.remove('active');
+      unlockScroll();
+      
+      alert('✓ Your review request has been submitted! The admin will review your case soon.');
+      window.location.href = 'original_site.html';
+    }
+
+    // ==================== MESSAGING SYSTEM ====================
+    
+    function initializeMessaging() {
+      loadMessagesUI();
+      updateMessageBadge();
+    }
+
+    function openMessageModal() {
+      document.getElementById('messageModal').classList.add('active');
+      document.body.classList.add('modal-open');
+      loadMessagesUI();
+      updateMessageBadge();
+    }
+
+    function closeMessageModal() {
+      document.getElementById('messageModal').classList.remove('active');
+      document.body.classList.remove('modal-open');
+    }
+
+    function loadMessagesUI() {
+      const userEmail = sessionStorage.getItem('currentUserEmail');
+      if (!userEmail) {
+        const messageContent = document.getElementById('messageContent');
+        messageContent.innerHTML = `
+          <div style="text-align: center; padding: 40px 20px; color: #999;">
+            <p style="font-size: 18px; margin-bottom: 10px;">🔐 Please login first</p>
+            <p style="font-size: 14px;">You need to be logged in to view messages</p>
+          </div>
+        `;
+        return;
+      }
+      const incomingMessagesKey = 'incoming_messages';
+      let allMessages = JSON.parse(localStorage.getItem(incomingMessagesKey)) || [];
+      
+      // Filter messages: only show messages FROM visitors TO this user, OR replies FROM the user
+      let messages = allMessages.filter(msg => 
+        msg.visitorEmail || // Messages from visitors
+        msg.senderName === userEmail // Messages sent by this user
+      );
+      
+      // Mark all unread messages as read when user opens the modal
+      const updatedMessages = allMessages.map(msg => {
+        if ((msg.visitorEmail || msg.senderName === userEmail) && !msg.read) {
+          return {...msg, read: true};
+        }
+        return msg;
+      });
+      localStorage.setItem(incomingMessagesKey, JSON.stringify(updatedMessages));
+      
+      const messageContent = document.getElementById('messageContent');
+      
+      if (messages.length === 0) {
+        messageContent.innerHTML = `
+          <div style="text-align: center; padding: 40px 20px; color: #999;">
+            <p style="font-size: 18px; margin-bottom: 10px;">📭 No messages yet</p>
+            <p style="font-size: 14px;">Messages from visitors will appear here</p>
+          </div>
+        `;
+        return;
+      }
+
+      messageContent.innerHTML = messages.map((msg, idx) => `
+        <div class="message-item ${msg.visitorEmail ? 'message-visitor' : 'message-owner'}">
+          <div class="message-box">
+            ${msg.visitorName ? `<strong>${msg.visitorName}</strong><br/>` : ''}
+            ${msg.message || msg.text}
+          </div>
+          <div class="message-time">${formatTime(msg.timestamp)}</div>
+        </div>
+      `).join('');
+
+      messageContent.scrollTop = messageContent.scrollHeight;
+    }
+
+    function sendMessage() {
+      const userEmail = sessionStorage.getItem('currentUserEmail');
+      const messageText = document.getElementById('messageText').value.trim();
+      
+      if (!messageText) {
+        alert('Please enter a message');
+        return;
+      }
+
+      if (!userEmail) {
+        alert('Please login first');
+        return;
+      }
+
+      const messagesKey = 'incoming_messages';
+      const messages = JSON.parse(localStorage.getItem(messagesKey)) || [];
+      
+      messages.push({
+        id: Date.now(),
+        message: messageText,
+        timestamp: new Date().toISOString(),
+        isFromUser: true,
+        senderName: userEmail
+      });
+
+      localStorage.setItem(messagesKey, JSON.stringify(messages));
+      document.getElementById('messageText').value = '';
+      loadMessagesUI();
+      updateMessageBadge();
+    }
+
+    function updateMessageBadge() {
+      const userEmail = sessionStorage.getItem('currentUserEmail');
+      if (!userEmail) return;
+
+      const incomingMessagesKey = 'incoming_messages';
+      const messages = JSON.parse(localStorage.getItem(incomingMessagesKey)) || [];
+      const unreadCount = messages.filter(m => !m.isFromUser && !m.read).length;
+      
+      const badge = document.getElementById('messageBadge');
+      if (unreadCount > 0) {
+        badge.style.display = 'flex';
+        badge.textContent = unreadCount;
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+
+    function formatTime(isoString) {
+      const date = new Date(isoString);
+      return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    // Initialize messaging on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      initializeMessaging();
+      // Update badge every 5 seconds
+      setInterval(updateMessageBadge, 5000);
+    });
+
+    // ==================== COMPLAINT SYSTEM ====================
+    
+    function validateEmail(email) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(email);
+    }
+    
+    function openComplaintModal() {
+      document.getElementById('complaintModal').classList.add('active');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeComplaintModal() {
+      document.getElementById('complaintModal').classList.remove('active');
+      document.body.classList.remove('modal-open');
+      document.getElementById('complaintName').value = '';
+      document.getElementById('complaintEmail').value = '';
+      document.getElementById('complaintCategory').value = '';
+      document.getElementById('complaintMessage').value = '';
+    }
+
+    function submitComplaint() {
+      const name = document.getElementById('complaintName').value.trim();
+      const email = document.getElementById('complaintEmail').value.trim();
+      const category = document.getElementById('complaintCategory').value;
+      const message = document.getElementById('complaintMessage').value.trim();
+
+      if (!name || !email || !category || !message) {
+        alert('Please fill in all fields');
+        return;
+      }
+
+      if (!validateEmail(email)) {
+        alert('Please enter a valid email address');
+        return;
+      }
+
+      // Store complaint
+      const complaintsKey = 'website_complaints';
+      const complaints = JSON.parse(localStorage.getItem(complaintsKey)) || [];
+
+      complaints.push({
+        id: Date.now(),
+        name: name,
+        email: email,
+        category: category,
+        message: message,
+        timestamp: new Date().toISOString(),
+        read: false,
+        status: 'pending'
+      });
+
+      localStorage.setItem(complaintsKey, JSON.stringify(complaints));
+
+      alert('✓ Complaint submitted successfully! We will review it soon.');
+      closeComplaintModal();
+    }
+
+    // ==================== VISITOR CHAT SYSTEM ====================
+    
+    function openVisitorChatModal() {
+      try {
+        const modal = document.getElementById('visitorChatModal');
+        if (!modal) {
+          alert('❌ Chat modal not found');
+          return;
+        }
+        modal.classList.add('active');
+        document.body.classList.add('modal-open');
+        // Clear previous inputs
+        document.getElementById('visitorChatName').value = '';
+        document.getElementById('visitorChatEmail').value = '';
+        document.getElementById('visitorChatMessage').value = '';
+        console.log('Chat modal opened');
+      } catch (error) {
+        console.error('Error opening chat modal:', error);
+        alert('❌ Error: ' + error.message);
+      }
+    }
+
+    function closeVisitorChatModal() {
+      try {
+        const modal = document.getElementById('visitorChatModal');
+        if (modal) {
+          modal.classList.remove('active');
+        }
+        document.body.classList.remove('modal-open');
+        console.log('Chat modal closed');
+      } catch (error) {
+        console.error('Error closing chat modal:', error);
+      }
+    }
+
+    function sendVisitorChatMessage() {
+      try {
+        const visitorName = document.getElementById('visitorChatName').value.trim();
+        const visitorEmail = document.getElementById('visitorChatEmail').value.trim();
+        const messageText = document.getElementById('visitorChatMessage').value.trim();
+
+        console.log('Sending message:', { visitorName, visitorEmail, messageText });
+
+        if (!visitorName || !visitorEmail || !messageText) {
+          alert('❌ Please fill in all fields (Name, Email, and Message)');
+          return;
+        }
+
+        // Validate email format
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(visitorEmail)) {
+          alert('❌ Please enter a valid email address');
+          return;
+        }
+
+        // Store the visitor message in incoming messages
+        const incomingMessagesKey = 'incoming_messages';
+        const incomingMessages = JSON.parse(localStorage.getItem(incomingMessagesKey)) || [];
+
+        incomingMessages.push({
+          id: Date.now(),
+          visitorName: visitorName,
+          visitorEmail: visitorEmail,
+          message: messageText,
+          timestamp: new Date().toISOString(),
+          read: false,
+          fromWebsite: true
+        });
+
+        localStorage.setItem(incomingMessagesKey, JSON.stringify(incomingMessages));
+
+        console.log('Message stored successfully:', incomingMessages);
+
+        // Show success message
+        alert('✅ Message sent successfully!\n\nThe CV owner will review your message and reply soon.');
+        
+        // Clear the form
+        document.getElementById('visitorChatName').value = '';
+        document.getElementById('visitorChatEmail').value = '';
+        document.getElementById('visitorChatMessage').value = '';
+        
+        // Close the modal
+        closeVisitorChatModal();
+
+      } catch (error) {
+        console.error('Error sending message:', error);
+        alert('❌ Error: ' + error.message);
+      }
+    }
+
+    // Close modal when clicking outside
+    function setupVisitorChatListeners() {
+      const modal = document.getElementById('visitorChatModal');
+      if (modal) {
+        modal.addEventListener('click', function(e) {
+          if (e.target === this) {
+            closeVisitorChatModal();
+          }
+        });
+      }
+    }
+
+    // Setup listeners when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setupVisitorChatListeners);
+    } else {
+      setupVisitorChatListeners();
+    }
+  </script>

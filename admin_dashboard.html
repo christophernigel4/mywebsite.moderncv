@@ -1,0 +1,1564 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard - CV Builder</title>
+  <!-- EmailJS Library for sending welcome emails -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { height: 100%; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; margin-top: 0; min-height: 100vh; color: #333; transition: background 0.3s, color 0.3s; }
+    body.dark-theme { background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%); color: #e0e0e0; }
+    body.blue-theme { background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%); color: #0d47a1; }
+    .container { max-width: 1400px; margin: 20px auto; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.2); transition: background 0.3s, color 0.3s; }
+    body.dark-theme .container { background: #2d2d2d; }
+    body.blue-theme .container { background: #e3f2fd; }
+    
+    .navbar { background: #667eea; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; transition: background 0.3s; }
+    body.dark-theme .navbar { background: #1a1a1a; }
+    body.blue-theme .navbar { background: #1565c0; }
+    .navbar h1 { font-size: 24px; }
+    .navbar > div { display: flex; gap: 15px; align-items: center; }
+    .navbar button { background: #764ba2; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+    .navbar button:hover { background: #5a3f8e; }
+    #themeSelector { padding: 10px 15px; border-radius: 4px; border: none; background: white; color: #333; font-weight: bold; cursor: pointer; transition: 0.3s; }
+    body.dark-theme #themeSelector { background: #444; color: white; }
+    body.blue-theme #themeSelector { background: white; color: #1565c0; }
+    #themeSelector:hover { opacity: 0.9; }
+    
+    .content { padding: 30px; }
+    .section { margin-bottom: 30px; }
+    .section h2 { color: #667eea; font-size: 22px; margin-bottom: 20px; border-bottom: 2px solid #667eea; padding-bottom: 10px; }
+    
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px; }
+    .stat-card { background: #f9f9f9; padding: 20px; border-radius: 8px; border-left: 4px solid #667eea; }
+    .stat-card h3 { color: #667eea; margin-bottom: 10px; }
+    .stat-card .number { font-size: 28px; font-weight: bold; color: #333; }
+    
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    table thead { background: #667eea; color: white; }
+    table th { padding: 12px; text-align: left; font-weight: bold; }
+    table td { padding: 12px; border-bottom: 1px solid #ddd; }
+    table tbody tr:hover { background: #f9f9f9; }
+    
+    /* Search Bar Styles */
+    .search-bar { margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .search-bar input { flex: 1; min-width: 250px; padding: 12px 15px; border: 2px solid #ddd; border-radius: 6px; font-size: 14px; transition: 0.3s; }
+    .search-bar input:focus { outline: none; border-color: #667eea; box-shadow: 0 0 8px rgba(102, 126, 234, 0.3); }
+    .search-bar button { background: #667eea; color: white; border: none; padding: 12px 25px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+    .search-bar button:hover { background: #764ba2; }
+    
+    /* Horizontal User Cards */
+    .users-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; margin-top: 15px; }
+    .user-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3); transition: 0.3s; }
+    .user-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4); }
+    .user-card h4 { margin-bottom: 10px; font-size: 16px; word-break: break-word; }
+    .user-card p { font-size: 13px; margin-bottom: 8px; opacity: 0.9; }
+    .user-card-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; margin-bottom: 10px; }
+    .user-card-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .user-card button { background: rgba(255,255,255,0.2); color: white; border: 1px solid white; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; transition: 0.3s; margin-right: 5px; margin-top: 8px; }
+    .user-card button:hover { background: rgba(255,255,255,0.4); }
+    
+    /* Profile Cards */
+    .profile-card { background: white; border: 2px solid #ddd; border-radius: 10px; margin-bottom: 15px; overflow: hidden; transition: 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .profile-card:hover { box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2); border-color: #667eea; }
+    .profile-card-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; }
+    .profile-card-header:hover { opacity: 0.95; }
+    .profile-card-header h3 { font-size: 16px; margin: 0; flex: 1; }
+    .profile-card-toggle { display: inline-block; padding: 6px 12px; background: rgba(255,255,255,0.3); border-radius: 4px; font-size: 18px; transition: 0.3s; }
+    .profile-card-content { display: none; padding: 20px; max-height: 500px; overflow-y: auto; }
+    .profile-card-content.expanded { display: block; }
+    .profile-field { display: grid; grid-template-columns: 150px 1fr auto; gap: 15px; align-items: start; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+    .profile-field:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .profile-field-label { font-weight: bold; color: #667eea; word-break: break-word; }
+    .profile-field-value { color: #333; word-break: break-word; white-space: pre-wrap; max-width: 400px; }
+    .profile-field-value.truncated { max-height: 60px; overflow: hidden; }
+    .profile-field-delete { background: #e74c3c; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; transition: 0.3s; }
+    .profile-field-delete:hover { background: #c0392b; }
+    .profile-summary { color: #666; font-size: 13px; margin: 0; }
+    .profile-stats { display: flex; gap: 15px; font-size: 12px; color: #999; margin-top: 8px; }
+    .profile-stats span { display: flex; align-items: center; gap: 5px; }
+    
+    .info-box { background: #f0f7ff; padding: 15px; border-radius: 8px; border-left: 4px solid #667eea; margin-bottom: 15px; }
+    .info-box h4 { color: #667eea; margin-bottom: 8px; }
+    .info-box p { color: #555; line-height: 1.6; }
+    
+    .no-data { text-align: center; color: #999; padding: 40px 20px; font-style: italic; }
+    
+    button.delete-btn { background: #e74c3c; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+    button.delete-btn:hover { background: #c0392b; }
+    
+    button.export-btn { background: #27ae60; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin-bottom: 20px; }
+    button.export-btn:hover { background: #229954; }
+    
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .users-grid { grid-template-columns: 1fr; } }
+    
+    /* Admin Message System Styles */
+    .message-btn { position: relative; display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 16px; transition: 0.3s; margin-left: 10px; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3); }
+    .message-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4); }
+    .message-badge { position: absolute; top: -10px; right: -10px; background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); color: white; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: bold; border: 3px solid white; box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4); animation: pulse 2s infinite; }
+    
+    /* Message Modal */
+    .message-modal { display: none; position: fixed; z-index: 3000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
+    .message-modal.active { display: flex; align-items: center; justify-content: center; }
+    .message-container { background: white; border-radius: 12px; width: 90%; max-width: 700px; height: 80vh; max-height: 800px; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+    .message-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 12px 12px 0 0; display: flex; justify-content: space-between; align-items: center; }
+    .message-header h3 { margin: 0; font-size: 18px; }
+    .message-close { background: none; border: none; color: white; font-size: 24px; cursor: pointer; opacity: 0.8; transition: 0.3s; }
+    .message-close:hover { opacity: 1; }
+    
+    .message-content { flex: 1; overflow-y: auto; padding: 20px; background: #f8f9fa; }
+    .message-item { margin-bottom: 15px; }
+    .message-visitor { text-align: left; }
+    .message-owner { text-align: right; }
+    .message-box { display: inline-block; max-width: 80%; padding: 12px 15px; border-radius: 10px; word-wrap: break-word; }
+    .message-visitor .message-box { background: #e9ecef; color: #333; border-radius: 15px 15px 15px 0; }
+    .message-owner .message-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 15px 15px 0 15px; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3); }
+    .message-admin-reply { background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%) !important; color: #333 !important; border-radius: 15px 15px 0 15px !important; }
+    .message-admin-badge { display: inline-block; background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%); color: #333; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; margin-bottom: 6px; box-shadow: 0 2px 6px rgba(255, 215, 0, 0.3); }
+    .message-time { font-size: 12px; color: #999; margin-top: 5px; }
+    .message-visitor .message-time { text-align: left; }
+    .message-owner .message-time { text-align: right; }
+    
+    .message-input-area { padding: 15px; background: white; border-top: 1px solid #ddd; display: flex; gap: 10px; align-items: flex-end; }
+    .message-input-area textarea { flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 8px; resize: vertical; min-height: 50px; max-height: 120px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 14px; }
+    .message-input-area button { background: #667eea; color: white; border: none; padding: 12px 25px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s; white-space: nowrap; }
+    .message-input-area button:hover { background: #764ba2; }
+
+    /* Chat List for Admin */
+    .chat-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; margin-top: 15px; }
+    .chat-item { background: white; padding: 15px; border: 2px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+    .chat-item:hover { border-color: #667eea; background: #f9f9f9; }
+    .chat-item h4 { color: #333; margin-bottom: 8px; }
+    .chat-item p { color: #666; font-size: 13px; margin-bottom: 5px; }
+    .chat-item .unread { color: #dc3545; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="navbar">
+      <h1>🔐 Admin Dashboard</h1>
+      <div>
+        <select id="themeSelector" onchange="changeTheme(this.value)">
+          <option value="light">☀️ Light</option>
+          <option value="dark">🌙 Dark</option>
+          <option value="blue">🔵 Blue</option>
+        </select>
+        <button id="adminMessageBtn" class="message-btn" onclick="openAdminMessageModal()" style="position: relative;">
+          ✉️
+          <span id="adminMessageBadge" class="message-badge" style="display: none;">0</span>
+        </button>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- Stats Section -->
+      <div class="stats">
+        <div class="stat-card">
+          <h3>Total Users</h3>
+          <div class="number" id="totalUsers">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Last Access</h3>
+          <div id="lastAccess" style="font-size: 14px; color: #666;">Never</div>
+        </div>
+        <div class="stat-card">
+          <h3>Admin Login Time</h3>
+          <div id="loginTime" style="font-size: 14px; color: #666;">Just now</div>
+        </div>
+      </div>
+
+      <!-- User Profiles Section -->
+      <div class="section">
+        <h2>📋 Stored User Profiles</h2>
+        <button class="export-btn" onclick="exportData()">📥 Export Data as JSON</button>
+        <div id="userProfilesContainer">
+          <div class="no-data">No user profiles stored yet</div>
+        </div>
+      </div>
+      <!-- Registered Accounts Section -->
+      <div class="section">
+        <h2>👤 Registered User Accounts</h2>
+        <p style="color: #666; margin-bottom: 15px;">All user accounts created in the system</p>
+        <div class="search-bar">
+          <input type="text" id="userSearchInput" placeholder="🔍 Search by email..." onkeyup="filterUsers()">
+          <button onclick="clearSearch()">Clear</button>
+        </div>
+        <div id="registeredAccountsContainer"></div>
+      </div>
+
+      <!-- Messages Section -->
+      <div class="section">
+        <h2>✉️ User Messages</h2>
+        <p style="color: #666; margin-bottom: 15px;">View and manage messages from website visitors and users</p>
+        <div id="messagesContainer"></div>
+      </div>
+
+      <!-- Ban Review Requests Section -->
+      <div class="section">
+        <h2>📋 Ban Review Requests</h2>
+        <p style="color: #666; margin-bottom: 15px;">Users requesting review of their ban</p>
+        <div id="reviewRequestsContainer"></div>
+      </div>
+
+      <!-- Complaints Section -->
+      <div class="section">
+        <h2>📢 Website Complaints</h2>
+        <p style="color: #666; margin-bottom: 15px;">User complaints and feedback about the website</p>
+        <div id="complaintsContainer"></div>
+      </div>
+
+      <!-- Login Credentials Section -->
+      <div class="section">
+        <h2>🔑 User Login Credentials</h2>
+        <p style="color: #666; margin-bottom: 15px;">All users who signed in to the CV Builder</p>
+        <div id="loginCredentialsContainer"></div>
+      </div>
+
+      <!-- Admin Credentials Section -->
+      <div class="section">
+        <h2>🔑 Admin Settings</h2>
+        <div class="info-box">
+          <h4>Current Admin Credentials</h4>
+          <p><strong>Owner:</strong> <span id="Owner">Nigel</span></p>
+          <p><strong>Email:</strong> <span id="adminEmail">christophernigel4@gmail.com</span></p>
+          <p><strong>Password:</strong> <span id="currentPassword" style="background: #fff; padding: 2px 6px; border-radius: 3px;">••••••••</span> <button onclick="togglePasswordVisibility()" style="margin-left: 10px; padding: 4px 8px; background: #667eea; color: white; border: none; border-radius: 3px; cursor: pointer;">Show</button></p>
+        </div>
+        
+        <h4 style="margin-top: 20px; color: #667eea;">Change Admin Credentials</h4>
+        <div class="info-box" style="background: #f9f9f9;">
+          <div class="form-group" style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; color: #333; font-weight: bold;">New Email Address</label>
+            <input type="email" id="newAdminEmail" placeholder="Enter new email" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;" />
+          </div>
+          <div class="form-group" style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; color: #333; font-weight: bold;">New Password</label>
+            <input type="password" id="newAdminPassword" placeholder="Enter new password" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;" />
+          </div>
+          <button onclick="updateAdminCredentials()" style="background: #27ae60; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold;">Update Credentials</button>
+        </div>
+      </div>
+
+      <!-- Email Configuration Section -->
+      <div class="section">
+        <h2>📧 Email Settings (Welcome Emails)</h2>
+        <div class="info-box" style="background: #f0f7ff; border-left: 4px solid #667eea;">
+          <h4 style="color: #667eea;">Setup EmailJS for Welcome Emails</h4>
+          <p style="margin-bottom: 15px; color: #555;">
+            To send automatic welcome emails to new members, you need to set up EmailJS. It's free and takes 2 minutes!
+          </p>
+          <ol style="margin-left: 20px; color: #555;">
+            <li>Go to <strong><a href="https://www.emailjs.com/" target="_blank" style="color: #667eea;">emailjs.com</a></strong></li>
+            <li>Sign up for a free account</li>
+            <li>Create an email service (Gmail, Outlook, etc.)</li>
+            <li>Create an email template</li>
+            <li>Copy your <strong>Public Key</strong>, <strong>Service ID</strong>, and <strong>Template ID</strong> below</li>
+          </ol>
+        </div>
+        
+        <div class="info-box" style="background: #f9f9f9; margin-top: 15px;">
+          <h4 style="margin-top: 0;">EmailJS Credentials</h4>
+          <div class="form-group" style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; color: #333; font-weight: bold;">Public Key</label>
+            <input type="text" id="emailjsPublicKey" placeholder="Your EmailJS Public Key" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-family: monospace;" />
+            <small style="color: #999;">Find this in EmailJS Account Settings</small>
+          </div>
+          
+          <div class="form-group" style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; color: #333; font-weight: bold;">Service ID</label>
+            <input type="text" id="emailjsServiceId" placeholder="Your Service ID" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-family: monospace;" />
+            <small style="color: #999;">Find this in your Email Service settings</small>
+          </div>
+          
+          <div class="form-group" style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; color: #333; font-weight: bold;">Template ID</label>
+            <input type="text" id="emailjsTemplateId" placeholder="Your Template ID" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-family: monospace;" />
+            <small style="color: #999;">Find this in your Email Template settings</small>
+          </div>
+          
+          <button onclick="saveEmailConfiguration()" style="background: #27ae60; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-right: 10px;">💾 Save Email Settings</button>
+          <button onclick="testEmailConfiguration()" style="background: #667eea; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold;">📧 Send Test Email</button>
+        </div>
+      </div>
+
+      <!-- System Logs Section -->
+      <div class="section">
+        <h2>📊 System Information</h2>
+        <div class="grid-2">
+          <div class="info-box">
+            <h4>Page Details</h4>
+            <p><strong>Page Title:</strong> <span id="pageTitle">CV Builder Admin</span></p>
+            <p><strong>Current URL:</strong> <span id="currentUrl" style="font-size: 12px; word-break: break-all;"></span></p>
+            <p><strong>Browser:</strong> <span id="browserInfo"></span></p>
+          </div>
+          <div class="info-box">
+            <h4>Storage Information</h4>
+            <p><strong>LocalStorage Used:</strong> <span id="storageUsed">0 bytes</span></p>
+            <p><strong>Total Keys Stored:</strong> <span id="totalKeys">0</span></p>
+            <p><strong>Admin Login Time:</strong> <span id="adminLoginTime"></span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="section">
+        <h2>⚙️ Admin Actions</h2>
+        <button class="export-btn" onclick="clearAllData()" style="background: #e74c3c;">🗑️ Clear All Data</button>
+        <button class="export-btn" onclick="reloadAdmin()">🔄 Refresh Data</button>
+        <button class="export-btn" onclick="window.location.href='original_site.html'">← Back to CV</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Message Modal -->
+  <div class="message-modal" id="adminMessageModal">
+    <div class="message-container">
+      <div class="message-header">
+        <h3>✉️ All Messages & Chats</h3>
+        <button class="message-close" onclick="closeAdminMessageModal()">✕</button>
+      </div>
+      
+      <div style="display: flex; flex: 1; overflow: hidden;">
+        <!-- Chat List -->
+        <div style="width: 30%; border-right: 1px solid #ddd; overflow-y: auto;">
+          <div id="adminChatList" style="padding: 15px;"></div>
+        </div>
+        
+        <!-- Message Thread -->
+        <div style="width: 70%; display: flex; flex-direction: column;">
+          <div class="message-content" id="adminMessageContent">
+            <div style="text-align: center; padding: 40px 20px; color: #999;">
+              <p style="font-size: 18px;">Select a conversation to view</p>
+            </div>
+          </div>
+          
+          <div class="message-input-area">
+            <textarea id="adminMessageText" placeholder="Type your message..." style=""></textarea>
+            <button onclick="sendAdminMessage()">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Email Modal -->
+  <div class="message-modal" id="emailModal">
+    <div class="message-container">
+      <div class="message-header">
+        <h3>📧 Send Email</h3>
+        <button class="message-close" onclick="closeEmailModal()">✕</button>
+      </div>
+      
+      <div style="flex: 1; overflow-y: auto; padding: 20px; background: #f8f9fa;">
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; color: #333; font-weight: bold; margin-bottom: 5px;">Recipient Email</label>
+          <input type="email" id="emailRecipient" placeholder="Enter recipient email" readonly style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; background: #f0f0f0;" />
+        </div>
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; color: #333; font-weight: bold; margin-bottom: 5px;">Subject</label>
+          <input type="text" id="emailSubject" placeholder="Enter email subject" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px;" />
+        </div>
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; color: #333; font-weight: bold; margin-bottom: 5px;">Message</label>
+          <textarea id="emailMessage" placeholder="Compose your email..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; resize: vertical; min-height: 200px;"></textarea>
+        </div>
+      </div>
+      
+      <div class="message-input-area">
+        <button onclick="sendEmail()" style="flex: 1; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">📤 Send Email</button>
+        <button onclick="closeEmailModal()" style="background: #ddd; color: #333; flex: 0.5;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Theme Management Functions
+    function changeTheme(theme) {
+      // Remove existing theme classes
+      document.body.classList.remove('dark-theme', 'blue-theme');
+      
+      // Add new theme class
+      if (theme === 'dark') {
+        document.body.classList.add('dark-theme');
+      } else if (theme === 'blue') {
+        document.body.classList.add('blue-theme');
+      }
+      
+      // Save theme preference to localStorage
+      localStorage.setItem('adminDashboardTheme', theme);
+    }
+    
+    function loadTheme() {
+      const savedTheme = localStorage.getItem('adminDashboardTheme') || 'light';
+      const themeSelector = document.getElementById('themeSelector');
+      if (themeSelector) {
+        themeSelector.value = savedTheme;
+      }
+      changeTheme(savedTheme);
+    }
+    
+    // Check if user is logged in as admin
+    function checkAdminAccess() {
+      const adminSession = sessionStorage.getItem('adminLoggedIn');
+      if (!adminSession) {
+        alert('Unauthorized access! Please login first.');
+        window.location.href = 'original_site.html';
+      }
+    }
+
+    // Load and display all data
+    function loadAdminData() {
+      checkAdminAccess();
+      
+      // Display browser info
+      document.getElementById('currentUrl').textContent = window.location.href;
+      document.getElementById('browserInfo').textContent = navigator.userAgent.substring(0, 50) + '...';
+      
+      // Get all localStorage data
+      const allData = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        allData[key] = localStorage.getItem(key);
+      }
+      
+      // Calculate storage used
+      let storageUsed = 0;
+      for (let key in allData) {
+        storageUsed += key.length + allData[key].length;
+      }
+      document.getElementById('storageUsed').textContent = storageUsed + ' bytes';
+      document.getElementById('totalKeys').textContent = localStorage.length;
+      
+      // Set admin login time
+      const now = new Date().toLocaleString();
+      document.getElementById('adminLoginTime').textContent = now;
+      document.getElementById('loginTime').textContent = now;
+      
+      // Load user profiles and login credentials
+      loadUserProfiles();
+      loadRegisteredAccounts();
+      loadLoginCredentials();
+      loadReviewRequests();
+      loadAdminMessages();
+      loadComplaints();
+      loadEmailConfiguration();
+      
+      // Update total users - count registered accounts (excluding admin)
+      const registeredAccounts = JSON.parse(localStorage.getItem('registeredAccounts') || '[]');
+      const regularUsers = registeredAccounts.filter(acc => !acc.isAdmin).length;
+      document.getElementById('totalUsers').textContent = regularUsers;
+    }
+
+    function loadRegisteredAccounts() {
+      const container = document.getElementById('registeredAccountsContainer');
+      const registeredAccounts = JSON.parse(localStorage.getItem('registeredAccounts') || '[]');
+      const bannedAccounts = JSON.parse(localStorage.getItem('bannedAccounts') || '[]');
+      
+      // Filter out admin account
+      const regularUsers = registeredAccounts.filter(acc => !acc.isAdmin);
+      
+      if (regularUsers.length === 0) {
+        container.innerHTML = '<div class="no-data">No registered users yet</div>';
+        return;
+      }
+      
+      let html = '<div class="users-grid">';
+      
+      for (let i = regularUsers.length - 1; i >= 0; i--) {
+        const user = regularUsers[i];
+        const isBanned = bannedAccounts.some(ban => ban.email === user.email);
+        
+        let methodBadge = '';
+        if (user.signupMethod === 'Google') {
+          methodBadge = '<span class="user-card-badge" style="background: rgba(66, 133, 244, 0.7);">🔵 Google</span>';
+        } else if (user.signupMethod === 'Gmail') {
+          methodBadge = '<span class="user-card-badge" style="background: rgba(234, 67, 53, 0.7);">📧 Gmail</span>';
+        } else {
+          methodBadge = '<span class="user-card-badge" style="background: rgba(255,255,255,0.3);">✉️ Email</span>';
+        }
+        
+        let statusBadge = '';
+        let deleteBtn = '';
+        
+        if (isBanned) {
+          statusBadge = '<span class="user-card-badge" style="background: rgba(220, 53, 69, 0.9);">🚫 BANNED</span>';
+          deleteBtn = '<button onclick="restoreUser(\'' + escapeHtml(user.email) + '\')" style="background: rgba(40, 167, 69, 0.8);">✓ Restore</button>';
+        } else {
+          statusBadge = '<span class="user-card-badge" style="background: rgba(40, 167, 69, 0.8);">✓ Active</span>';
+          deleteBtn = '<button onclick="banUser(\'' + escapeHtml(user.email) + '\')" style="background: rgba(220, 53, 69, 0.7);">Ban</button>';
+        }
+        
+        html += '<div class="user-card" data-email="' + escapeHtml(user.email.toLowerCase()) + '">';
+        html += '<h4 style="font-size: 14px; opacity: 0.8;">Email</h4>';
+        html += '<h4 style="margin-bottom: 12px; word-break: break-all;">' + escapeHtml(user.email) + '</h4>';
+        html += '<div class="user-card-badges">';
+        html += methodBadge;
+        html += statusBadge;
+        html += '</div>';
+        html += '<p><strong>Joined:</strong> ' + escapeHtml(user.signupTime) + '</p>';
+        html += '<div style="margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 12px;">';
+        html += '<button onclick="initiateUserChat(\'' + escapeHtml(user.email) + '\')" style="background: rgba(102, 126, 234, 0.8); margin-right: 5px;">💬 Chat</button>';
+        html += deleteBtn;
+        html += '</div>';
+        html += '</div>';
+      }
+      
+      html += '</div>';
+      container.innerHTML = html;
+    }
+    
+    // Filter users by search term
+    function filterUsers() {
+      const searchInput = document.getElementById('userSearchInput');
+      const searchTerm = searchInput.value.toLowerCase().trim();
+      const userCards = document.querySelectorAll('.user-card');
+      let visibleCount = 0;
+      
+      userCards.forEach(card => {
+        const email = card.getAttribute('data-email');
+        if (searchTerm === '' || email.includes(searchTerm)) {
+          card.style.display = '';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      
+      // Show no results message if needed
+      const container = document.getElementById('registeredAccountsContainer');
+      const noResultsDiv = container.querySelector('.no-results');
+      
+      if (visibleCount === 0 && searchTerm !== '') {
+        if (!noResultsDiv) {
+          const noResults = document.createElement('div');
+          noResults.className = 'no-results';
+          noResults.innerHTML = '<div class="no-data">No users found matching "' + escapeHtml(searchTerm) + '"</div>';
+          container.appendChild(noResults);
+        }
+      } else if (noResultsDiv) {
+        noResultsDiv.remove();
+      }
+    }
+    
+    // Clear search
+    function clearSearch() {
+      document.getElementById('userSearchInput').value = '';
+      filterUsers();
+    }
+
+    function banUser(email) {
+      if (confirm('Are you sure you want to ban this user? They will not be able to login.')) {
+        const bannedAccounts = JSON.parse(localStorage.getItem('bannedAccounts') || '[]');
+        bannedAccounts.push({
+          email: email,
+          bannedTime: new Date().toLocaleString(),
+          reason: 'Banned by admin'
+        });
+        localStorage.setItem('bannedAccounts', JSON.stringify(bannedAccounts));
+        
+        alert('✓ User has been banned successfully!');
+        loadRegisteredAccounts();
+      }
+    }
+
+    function restoreUser(email) {
+      if (confirm('Are you sure you want to restore this user?')) {
+        const bannedAccounts = JSON.parse(localStorage.getItem('bannedAccounts') || '[]');
+        const index = bannedAccounts.findIndex(ban => ban.email === email);
+        
+        if (index !== -1) {
+          bannedAccounts.splice(index, 1);
+          localStorage.setItem('bannedAccounts', JSON.stringify(bannedAccounts));
+          
+          alert('✓ User has been restored successfully!');
+          loadRegisteredAccounts();
+        }
+      }
+    }
+
+    function loadReviewRequests() {
+      const container = document.getElementById('reviewRequestsContainer');
+      const reviewRequests = JSON.parse(localStorage.getItem('banReviewRequests') || '[]');
+      
+      if (reviewRequests.length === 0) {
+        container.innerHTML = '<div class="no-data">No ban review requests at this time</div>';
+        return;
+      }
+      
+      let html = '<table>';
+      html += '<thead><tr>';
+      html += '<th>User Email</th><th>Complaint/Appeal</th><th>Request Date</th><th>Status</th><th>Action</th>';
+      html += '</tr></thead><tbody>';
+      
+      for (let i = reviewRequests.length - 1; i >= 0; i--) {
+        const request = reviewRequests[i];
+        
+        let statusBadge = '<span style="background: #ffc107; color: #333; padding: 4px 8px; border-radius: 3px; font-size: 12px;">⏳ Pending</span>';
+        
+        html += '<tr>';
+        html += '<td><strong style="color: #667eea;">' + escapeHtml(request.email) + '</strong></td>';
+        html += '<td style="max-width: 300px; word-break: break-word;">' + escapeHtml(request.complaint.substring(0, 100)) + '...</td>';
+        html += '<td>' + escapeHtml(request.requestTime) + '</td>';
+        html += '<td>' + statusBadge + '</td>';
+        html += '<td><button class="delete-btn" onclick="approveReview(\'' + escapeHtml(request.email) + '\')" style="background: #28a745; margin-right: 5px;">Approve</button><button class="delete-btn" onclick="rejectReview(\'' + escapeHtml(request.email) + '\')">Reject</button><button class="delete-btn" onclick="viewComplaint(\'' + escapeHtml(request.email) + '\')" style="background: #17a2b8;">View</button></td>';
+        html += '</tr>';
+      }
+      
+      html += '</tbody></table>';
+      container.innerHTML = html;
+    }
+
+    function approveReview(email) {
+      if (confirm('Approve this review request and unban the user?')) {
+        // Remove from banned list
+        const bannedAccounts = JSON.parse(localStorage.getItem('bannedAccounts') || '[]');
+        const index = bannedAccounts.findIndex(ban => ban.email === email);
+        
+        if (index !== -1) {
+          bannedAccounts.splice(index, 1);
+          localStorage.setItem('bannedAccounts', JSON.stringify(bannedAccounts));
+        }
+        
+        // Remove from review requests
+        const reviewRequests = JSON.parse(localStorage.getItem('banReviewRequests') || '[]');
+        const reviewIndex = reviewRequests.findIndex(req => req.email === email);
+        
+        if (reviewIndex !== -1) {
+          reviewRequests.splice(reviewIndex, 1);
+          localStorage.setItem('banReviewRequests', JSON.stringify(reviewRequests));
+        }
+        
+        alert('✓ User has been unbanned and their request approved!');
+        loadReviewRequests();
+        loadRegisteredAccounts();
+      }
+    }
+
+    function rejectReview(email) {
+      if (confirm('Reject this review request?')) {
+        const reviewRequests = JSON.parse(localStorage.getItem('banReviewRequests') || '[]');
+        const index = reviewRequests.findIndex(req => req.email === email);
+        
+        if (index !== -1) {
+          reviewRequests.splice(index, 1);
+          localStorage.setItem('banReviewRequests', JSON.stringify(reviewRequests));
+        }
+        
+        alert('✓ Review request rejected!');
+        loadReviewRequests();
+      }
+    }
+
+    function viewComplaint(email) {
+      const reviewRequests = JSON.parse(localStorage.getItem('banReviewRequests') || '[]');
+      const request = reviewRequests.find(req => req.email === email);
+      
+      if (request) {
+        alert('📝 Full Complaint from ' + request.email + ':\n\n' + request.complaint);
+      }
+    }
+
+    // Helper: per-user profile key
+    function getProfileKey(email) {
+      if (!email) return 'cvProfile';
+      return 'cvProfile::' + String(email).trim().toLowerCase();
+    }
+
+    function loadUserProfiles() {
+      const container = document.getElementById('userProfilesContainer');
+      let hasProfiles = false;
+      let html = '';
+      
+      // Collect all user emails from registered accounts
+      const registeredAccounts = JSON.parse(localStorage.getItem('registeredAccounts') || '[]');
+      const userEmails = registeredAccounts.map(acc => acc.email).filter(e => e !== 'christophernigel4@gmail.com');
+      
+      // Build profiles display
+      if (userEmails.length === 0) {
+        // Check for legacy profile
+        const cvProfile = localStorage.getItem('cvProfile');
+        if (cvProfile) {
+          hasProfiles = true;
+          try {
+            const profile = JSON.parse(cvProfile);
+            html += buildProfileCard('legacy', 'Default Profile (Legacy)', profile);
+          } catch (e) {
+            html += '<div class="no-data">Error loading legacy profile</div>';
+          }
+        }
+      } else {
+        hasProfiles = true;
+        for (let i = 0; i < userEmails.length; i++) {
+          const email = userEmails[i];
+          const profileKey = getProfileKey(email);
+          const saved = localStorage.getItem(profileKey);
+          
+          if (saved) {
+            try {
+              const profile = JSON.parse(saved);
+              html += buildProfileCard(email, email, profile);
+            } catch (e) {
+              html += '<div class="no-data">Error loading profile for ' + escapeHtml(email) + '</div>';
+            }
+          }
+        }
+      }
+      
+      if (!hasProfiles) {
+        container.innerHTML = '<div class="no-data">No user profiles stored yet</div>';
+      } else {
+        container.innerHTML = html;
+      }
+    }
+
+    function buildProfileCard(userId, displayName, profile) {
+      const cardId = 'profile-' + userId.replace(/[^a-zA-Z0-9]/g, '-');
+      
+      // Count fields
+      let fieldCount = 0;
+      for (let key in profile) {
+        fieldCount++;
+      }
+      
+      // Get first name or email
+      const displayEmail = displayName.includes('@') ? displayName : displayName;
+      const shortName = profile.name ? profile.name.split(' ')[0] : 'User';
+      
+      let html = '<div class="profile-card">';
+      html += '<div class="profile-card-header" onclick="toggleProfileCard(\'' + cardId + '\')">';
+      html += '<div style="flex: 1;">';
+      html += '<h3>👤 ' + escapeHtml(shortName) + '</h3>';
+      html += '<p class="profile-summary">' + escapeHtml(displayEmail) + ' • ' + fieldCount + ' fields</p>';
+      html += '<div class="profile-stats">';
+      html += '<span>📧 ' + escapeHtml(displayEmail.substring(0, 20)) + (displayEmail.length > 20 ? '...' : '') + '</span>';
+      if (profile.profession) {
+        html += '<span>💼 ' + escapeHtml(profile.profession.substring(0, 20)) + (profile.profession.length > 20 ? '...' : '') + '</span>';
+      }
+      html += '</div>';
+      html += '</div>';
+      html += '<div class="profile-card-toggle">▼</div>';
+      html += '</div>';
+      
+      html += '<div class="profile-card-content" id="' + cardId + '">';
+      
+      // Sort profile fields
+      const sortedKeys = Object.keys(profile).sort();
+      
+      for (let i = 0; i < sortedKeys.length; i++) {
+        const key = sortedKeys[i];
+        let value = profile[key];
+        let displayValue = value;
+        
+        // Format display value
+        if (key === 'picture' && typeof value === 'string' && value.includes('data:image')) {
+          displayValue = '🖼️ [Profile Picture - Base64 Image Data]';
+        } else if (typeof value === 'string' && value.length > 150) {
+          displayValue = escapeHtml(String(value).substring(0, 147)) + '...';
+        } else {
+          displayValue = escapeHtml(String(value));
+        }
+        
+        html += '<div class="profile-field">';
+        html += '<div class="profile-field-label">' + escapeHtml(key) + '</div>';
+        html += '<div class="profile-field-value">' + displayValue + '</div>';
+        html += '<button class="profile-field-delete" onclick="deleteProfile(\'' + escapeHtml(userId) + '\', \'' + escapeHtml(key) + '\'); return false;">Delete</button>';
+        html += '</div>';
+      }
+      
+      html += '</div>';
+      html += '</div>';
+      
+      return html;
+    }
+
+    function toggleProfileCard(cardId) {
+      const content = document.getElementById(cardId);
+      const header = content.previousElementSibling;
+      const toggle = header.querySelector('.profile-card-toggle');
+      
+      content.classList.toggle('expanded');
+      toggle.style.transform = content.classList.contains('expanded') ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function loadLoginCredentials() {
+      const container = document.getElementById('loginCredentialsContainer');
+      const userLogins = JSON.parse(localStorage.getItem('userLoginCredentials') || '[]');
+      
+      if (userLogins.length === 0) {
+        container.innerHTML = '<div class="no-data">No user login credentials recorded yet</div>';
+        return;
+      }
+      
+      let html = '<table>';
+      html += '<thead><tr>';
+      html += '<th>User Email</th><th>Password</th><th>Login Method</th><th>Account Status</th><th>Login Time</th>';
+      html += '</tr></thead><tbody>';
+      
+      // Display in reverse order (newest first)
+      for (let i = userLogins.length - 1; i >= 0; i--) {
+        const log = userLogins[i];
+        
+        let methodBadge = '';
+        if (log.loginMethod === 'Google OAuth') {
+          methodBadge = '<span style="background: #4285f4; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px;">🔵 Google</span>';
+        } else if (log.loginMethod === 'Gmail Signup') {
+          methodBadge = '<span style="background: #ea4335; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px;">📧 Gmail</span>';
+        } else {
+          methodBadge = '<span style="background: #667eea; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px;">✉️ Email</span>';
+        }
+        
+        let statusBadge = '';
+        if (log.status === 'New Account Created') {
+          statusBadge = '<span style="background: #28a745; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px;">⭐ New</span>';
+        } else {
+          statusBadge = '<span style="background: #17a2b8; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px;">🔄 Existing</span>';
+        }
+        
+        html += '<tr>';
+        html += '<td><strong style="color: #667eea;">' + escapeHtml(log.email) + '</strong></td>';
+        html += '<td style="background: #fff3cd; padding: 12px; font-weight: bold; letter-spacing: 1px; color: #856404;">' + escapeHtml(log.password) + '</td>';
+        html += '<td>' + methodBadge + '</td>';
+        html += '<td>' + statusBadge + '</td>';
+        html += '<td>' + escapeHtml(log.loginTime) + '</td>';
+        html += '</tr>';
+      }
+      
+      html += '</tbody></table>';
+      container.innerHTML = html;
+    }
+
+    function deleteProfile(userId, field) {
+      if (confirm('Delete this field from ' + escapeHtml(userId) + '\'s profile?')) {
+        let profileKey;
+        if (userId === 'legacy') {
+          profileKey = 'cvProfile';
+        } else {
+          profileKey = getProfileKey(userId);
+        }
+        
+        const saved = localStorage.getItem(profileKey);
+        if (saved) {
+          const profile = JSON.parse(saved);
+          delete profile[field];
+          localStorage.setItem(profileKey, JSON.stringify(profile));
+          loadUserProfiles();
+          alert('Field deleted successfully from ' + escapeHtml(userId) + '\'s profile!');
+        }
+      }
+    }
+
+    function clearAllData() {
+      if (confirm('WARNING: This will delete ALL stored data! Are you sure?')) {
+        if (confirm('This action cannot be undone. Click OK to confirm.')) {
+          localStorage.clear();
+          alert('All data has been cleared!');
+          loadAdminData();
+        }
+      }
+    }
+
+    function exportData() {
+      const data = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        data[key] = localStorage.getItem(key);
+      }
+      
+      const dataStr = JSON.stringify(data, null, 2);
+      const dataBlob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(dataBlob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'cv_builder_data_' + new Date().toISOString().slice(0, 10) + '.json';
+      link.click();
+    }
+
+    function reloadAdmin() {
+      loadComplaints();
+      loadAdminMessages();
+      location.reload();
+    }
+
+    function logout() {
+      sessionStorage.removeItem('adminLoggedIn');
+      alert('Logged out successfully!');
+      window.location.href = 'original_site.html';
+    }
+
+    function togglePasswordVisibility() {
+      const passwordSpan = document.getElementById('currentPassword');
+      const registeredAccounts = JSON.parse(localStorage.getItem('registeredAccounts') || '[]');
+      const adminAccount = registeredAccounts.find(acc => acc.isAdmin);
+      const actualPassword = adminAccount ? adminAccount.password : 'admin123';
+      
+      if (passwordSpan.textContent === '••••••••') {
+        passwordSpan.textContent = actualPassword;
+      } else {
+        passwordSpan.textContent = '••••••••';
+      }
+    }
+
+    function updateAdminCredentials() {
+      const newEmail = document.getElementById('newAdminEmail').value;
+      const newPassword = document.getElementById('newAdminPassword').value;
+      
+      if (newEmail === '' && newPassword === '') {
+        alert('Please enter at least one new credential');
+        return;
+      }
+      
+      if (newEmail !== '' && !newEmail.includes('@')) {
+        alert('Please enter a valid email address');
+        return;
+      }
+      
+      if (newPassword !== '' && newPassword.length < 6) {
+        alert('Password must be at least 6 characters long');
+        return;
+      }
+      
+      // Update admin account
+      const registeredAccounts = JSON.parse(localStorage.getItem('registeredAccounts') || '[]');
+      const adminIndex = registeredAccounts.findIndex(acc => acc.isAdmin);
+      
+      if (adminIndex !== -1) {
+        if (newEmail !== '') {
+          registeredAccounts[adminIndex].email = newEmail;
+        }
+        if (newPassword !== '') {
+          registeredAccounts[adminIndex].password = newPassword;
+        }
+        localStorage.setItem('registeredAccounts', JSON.stringify(registeredAccounts));
+        
+        // Update display
+        document.getElementById('adminEmail').textContent = registeredAccounts[adminIndex].email;
+        document.getElementById('currentPassword').textContent = '••••••••';
+        document.getElementById('newAdminEmail').value = '';
+        document.getElementById('newAdminPassword').value = '';
+        
+        alert('✓ Admin credentials updated successfully!');
+      }
+    }
+
+    // ==================== EMAIL CONFIGURATION ====================
+    
+    function saveEmailConfiguration() {
+      const publicKey = document.getElementById('emailjsPublicKey').value.trim();
+      const serviceId = document.getElementById('emailjsServiceId').value.trim();
+      const templateId = document.getElementById('emailjsTemplateId').value.trim();
+      
+      if (!publicKey || !serviceId || !templateId) {
+        alert('❌ Please fill in all EmailJS credentials');
+        return;
+      }
+      
+      // Save configuration
+      const emailConfig = {
+        publicKey: publicKey,
+        serviceId: serviceId,
+        templateId: templateId,
+        savedTime: new Date().toLocaleString()
+      };
+      
+      localStorage.setItem('emailjsConfig', JSON.stringify(emailConfig));
+      console.log('💾 Email configuration saved:', emailConfig);
+      alert('✓ Email configuration saved successfully!\n\nWelcome emails will now be sent to new members.');
+    }
+    
+    function testEmailConfiguration() {
+      const publicKey = document.getElementById('emailjsPublicKey').value.trim();
+      const serviceId = document.getElementById('emailjsServiceId').value.trim();
+      const templateId = document.getElementById('emailjsTemplateId').value.trim();
+      
+      if (!publicKey || !serviceId || !templateId) {
+        alert('❌ Please fill in all EmailJS credentials first');
+        return;
+      }
+      
+      const testEmail = prompt('Enter your email address to receive a test welcome email:');
+      if (!testEmail) return;
+      
+      // Check if email is valid
+      if (!testEmail.includes('@')) {
+        alert('❌ Please enter a valid email address');
+        return;
+      }
+      
+      // Wait for EmailJS library to load
+      const checkEmailJS = setInterval(() => {
+        if (typeof emailjs !== 'undefined') {
+          clearInterval(checkEmailJS);
+          sendTestEmail(publicKey, serviceId, templateId, testEmail);
+        }
+      }, 100);
+      
+      // Timeout after 5 seconds
+      setTimeout(() => {
+        clearInterval(checkEmailJS);
+        if (typeof emailjs === 'undefined') {
+          alert('❌ EmailJS library failed to load.\n\nTry:\n1. Refresh the page\n2. Check your internet connection\n3. Try again');
+        }
+      }, 5000);
+    }
+    
+    function sendTestEmail(publicKey, serviceId, templateId, testEmail) {
+      try {
+        // Initialize EmailJS
+        emailjs.init(publicKey);
+        
+        const templateParams = {
+          to_email: testEmail,
+          to_name: testEmail.split('@')[0],
+          from_name: 'Portfolio CV Owner',
+          welcome_message: 'This is a test welcome email! If you received this, your EmailJS configuration is working correctly.',
+          portfolio_url: window.location.href.replace('admin_dashboard.html', 'original_site.html')
+        };
+        
+        alert('📧 Sending test email... Please wait...');
+        
+        emailjs.send(serviceId, templateId, templateParams)
+          .then((response) => {
+            alert('✓ Test email sent successfully!\n\n✅ Your EmailJS configuration is working!\n\nCheck your email: ' + testEmail);
+            // Save the configuration
+            saveEmailConfiguration();
+          })
+          .catch((error) => {
+            console.error('EmailJS Error:', error);
+            alert('❌ Failed to send test email.\n\nError Details:\n' + (error.text || error.message || 'Unknown error') + '\n\nPlease verify:\n1. Service ID is correct\n2. Template ID is correct\n3. Email service is connected in EmailJS');
+          });
+      } catch (error) {
+        console.error('Test Email Exception:', error);
+        alert('❌ Error: ' + error.message);
+      }
+    }
+    
+    function loadEmailConfiguration() {
+      const emailConfig = JSON.parse(localStorage.getItem('emailjsConfig') || '{}');
+      console.log('📧 Loading EmailJS Config:', emailConfig);
+      
+      if (emailConfig.publicKey) {
+        const publicKeyField = document.getElementById('emailjsPublicKey');
+        const serviceIdField = document.getElementById('emailjsServiceId');
+        const templateIdField = document.getElementById('emailjsTemplateId');
+        
+        if (publicKeyField && serviceIdField && templateIdField) {
+          publicKeyField.value = emailConfig.publicKey || '';
+          serviceIdField.value = emailConfig.serviceId || '';
+          templateIdField.value = emailConfig.templateId || '';
+          console.log('✓ EmailJS credentials loaded from localStorage');
+        } else {
+          console.warn('⚠️ Email configuration input fields not found in DOM');
+        }
+      } else {
+        console.log('ℹ️ No saved EmailJS configuration found in localStorage');
+      }
+    }
+
+    function escapeHtml(text) {
+      const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      };
+      return text.replace(/[&<>"']/g, m => map[m]);
+    }
+
+    // Load data on page load
+    window.onload = function() {
+      // Load theme first
+      loadTheme();
+      
+      // Ensure EmailJS is loaded
+      if (typeof emailjs === 'undefined') {
+        console.warn('⚠️ EmailJS library not loaded yet. Retrying...');
+        // Wait a moment for the library to load
+        setTimeout(() => {
+          window.onload();
+        }, 1000);
+        return;
+      }
+      
+      loadAdminData();
+      loadAdminMessages();
+      // Update badge every 5 seconds
+      setInterval(updateAdminMessageBadge, 5000);
+    };
+
+    // ==================== ADMIN MESSAGING SYSTEM ====================
+    
+    function loadAdminMessages() {
+      const allUsers = JSON.parse(localStorage.getItem('registeredAccounts')) || [];
+      const incomingMessages = JSON.parse(localStorage.getItem('incoming_messages')) || [];
+      let chatHTML = '';
+
+      // Add registered user messages
+      allUsers.forEach(userEmail => {
+        const messagesKey = `messages_${userEmail}`;
+        const messages = JSON.parse(localStorage.getItem(messagesKey)) || [];
+        const unreadCount = messages.filter(m => !m.isFromUser && !m.read).length;
+        const lastMessage = messages[messages.length - 1];
+
+        chatHTML += `
+          <div class="chat-item" onclick="openAdminChatWithUser('${userEmail}')">
+            <h4>${userEmail}</h4>
+            <p>Messages: ${messages.length}</p>
+            ${unreadCount > 0 ? `<p class="unread">🔴 ${unreadCount} unread</p>` : ''}
+            ${lastMessage ? `<p style="font-size: 12px; color: #999;">Last: ${formatTime(lastMessage.timestamp)}</p>` : ''}
+          </div>
+        `;
+      });
+
+      // Add visitor messages (grouped by email)
+      const visitorEmails = {};
+      incomingMessages.forEach(msg => {
+        if (!visitorEmails[msg.visitorEmail]) {
+          visitorEmails[msg.visitorEmail] = [];
+        }
+        visitorEmails[msg.visitorEmail].push(msg);
+      });
+
+      Object.keys(visitorEmails).forEach(visitorEmail => {
+        const messages = visitorEmails[visitorEmail];
+        const unreadCount = messages.filter(m => !m.read).length;
+        const lastMessage = messages[messages.length - 1];
+
+        chatHTML += `
+          <div class="chat-item" onclick="openVisitorChat('${visitorEmail}')">
+            <h4>👥 ${messages[0].visitorName}</h4>
+            <p style="font-size: 12px; color: #666;">${visitorEmail}</p>
+            <p>Messages: ${messages.length}</p>
+            ${unreadCount > 0 ? `<p class="unread">🔴 ${unreadCount} unread</p>` : ''}
+            ${lastMessage ? `<p style="font-size: 12px; color: #999;">Last: ${formatTime(lastMessage.timestamp)}</p>` : ''}
+          </div>
+        `;
+      });
+
+      if (chatHTML === '') {
+        chatHTML = '<p style="color: #999; text-align: center; padding: 40px 20px;">No messages yet. Messages will appear here when users interact.</p>';
+      }
+
+      document.getElementById('messagesContainer').innerHTML = chatHTML;
+      updateAdminMessageBadge();
+    }
+
+    function openAdminChatWithUser(userEmail) {
+      sessionStorage.setItem('adminChatUser', userEmail);
+      sessionStorage.setItem('adminChatType', 'registered');
+      openAdminMessageModal();
+      loadAdminChatMessages(userEmail);
+    }
+
+    function openVisitorChat(visitorEmail) {
+      sessionStorage.setItem('adminChatUser', visitorEmail);
+      sessionStorage.setItem('adminChatType', 'visitor');
+      openAdminMessageModal();
+      loadVisitorChatMessages(visitorEmail);
+    }
+
+    function loadVisitorChatMessages(visitorEmail) {
+      const incomingMessages = JSON.parse(localStorage.getItem('incoming_messages')) || [];
+      const visitorMessages = incomingMessages.filter(m => m.visitorEmail === visitorEmail);
+      const visitorReplyKey = `visitor_reply_${visitorEmail}`;
+      const adminReplies = JSON.parse(localStorage.getItem(visitorReplyKey)) || [];
+      
+      // Mark as read
+      visitorMessages.forEach(m => m.read = true);
+      localStorage.setItem('incoming_messages', JSON.stringify(incomingMessages));
+
+      const messageContent = document.getElementById('adminMessageContent');
+      const visitorName = visitorMessages[0]?.visitorName || visitorEmail;
+
+      // Combine messages and replies in chronological order
+      const allMessages = [
+        ...visitorMessages.map(m => ({ ...m, type: 'visitor' })),
+        ...adminReplies.map(r => ({ ...r, type: 'admin' }))
+      ].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+
+      if (allMessages.length === 0) {
+        messageContent.innerHTML = `
+          <div style="text-align: center; padding: 40px 20px; color: #999;">
+            <p style="font-size: 18px; margin-bottom: 10px;">📭 No messages from ${visitorName}</p>
+          </div>
+        `;
+        return;
+      }
+
+      messageContent.innerHTML = `
+        <div style="padding: 10px; background: #e9ecef; border-radius: 6px; margin-bottom: 15px; text-align: center; color: #666; font-size: 13px;">
+          Visitor: <strong>${visitorName}</strong> (${visitorEmail})
+        </div>
+        ${allMessages.map((msg) => {
+          if (msg.type === 'admin') {
+            return `
+              <div class="message-item message-owner">
+                <div class="message-box message-admin-reply">
+                  <div class="message-admin-badge">⭐ YOU (ADMIN)</div>
+                  ${msg.text}
+                </div>
+                <div class="message-time">${formatTime(msg.timestamp)}</div>
+              </div>
+            `;
+          } else {
+            return `
+              <div class="message-item message-visitor">
+                <div class="message-box">
+                  <strong>${msg.visitorName}</strong><br/>
+                  ${msg.message}
+                </div>
+                <div class="message-time">${formatTime(msg.timestamp)}</div>
+              </div>
+            `;
+          }
+        }).join('')}
+      `;
+
+      messageContent.scrollTop = messageContent.scrollHeight;
+      updateAdminMessageBadge();
+    }
+
+    function openAdminMessageModal() {
+      document.getElementById('adminMessageModal').classList.add('active');
+      document.body.classList.add('modal-open');
+      
+      // Load chat list
+      const allUsers = JSON.parse(localStorage.getItem('registeredAccounts')) || [];
+      let chatListHTML = '';
+
+      allUsers.forEach(userEmail => {
+        const messagesKey = `messages_${userEmail}`;
+        const messages = JSON.parse(localStorage.getItem(messagesKey)) || [];
+        const unreadCount = messages.filter(m => !m.isFromUser && !m.read).length;
+
+        chatListHTML += `
+          <div class="chat-item" onclick="selectAdminChat('${userEmail}')" style="cursor: pointer;">
+            <h4 style="font-size: 14px; margin: 0 0 5px 0;">${userEmail.substring(0, 20)}</h4>
+            <p style="margin: 0; font-size: 12px;">💬 ${messages.length}</p>
+            ${unreadCount > 0 ? `<p style="margin: 5px 0 0 0; color: #dc3545; font-weight: bold; font-size: 12px;">🔴 ${unreadCount}</p>` : ''}
+          </div>
+        `;
+      });
+
+      if (chatListHTML === '') {
+        chatListHTML = '<p style="color: #999; text-align: center; padding: 20px; font-size: 12px;">No messages yet</p>';
+      }
+
+      document.getElementById('adminChatList').innerHTML = chatListHTML;
+      
+      // Load first user's messages if available
+      if (allUsers.length > 0) {
+        selectAdminChat(allUsers[0]);
+      }
+    }
+
+    function selectAdminChat(userEmail) {
+      sessionStorage.setItem('adminChatUser', userEmail);
+      loadAdminChatMessages(userEmail);
+    }
+
+    function closeAdminMessageModal() {
+      document.getElementById('adminMessageModal').classList.remove('active');
+      document.body.classList.remove('modal-open');
+      sessionStorage.removeItem('adminChatUser');
+    }
+
+    function loadAdminChatMessages(userEmail) {
+      const messagesKey = `messages_${userEmail}`;
+      const messages = JSON.parse(localStorage.getItem(messagesKey)) || [];
+      
+      const messageContent = document.getElementById('adminMessageContent');
+      
+      // Mark all as read
+      messages.forEach(m => m.read = true);
+      localStorage.setItem(messagesKey, JSON.stringify(messages));
+
+      if (messages.length === 0) {
+        messageContent.innerHTML = `
+          <div style="text-align: center; padding: 40px 20px; color: #999;">
+            <p style="font-size: 18px; margin-bottom: 10px;">📭 No messages from ${userEmail}</p>
+            <p style="font-size: 14px;">Start a conversation by sending a message</p>
+          </div>
+        `;
+        return;
+      }
+
+      messageContent.innerHTML = `
+        <div style="padding: 10px; background: #e9ecef; border-radius: 6px; margin-bottom: 15px; text-align: center; color: #666; font-size: 13px;">
+          Chat with: <strong>${userEmail}</strong>
+        </div>
+        ${messages.map((msg, idx) => `
+          <div class="message-item ${msg.isFromUser ? 'message-owner' : 'message-visitor'}">
+            <div class="message-box ${msg.isFromUser && msg.senderName === 'Admin' ? 'message-admin-reply' : ''}">
+              ${msg.isFromUser && msg.senderName === 'Admin' ? `<div class="message-admin-badge">⭐ YOU (ADMIN)</div>` : ''}
+              ${!msg.isFromUser ? `<strong>${msg.senderName || 'User'}</strong><br/>` : ''}
+              ${msg.text}
+            </div>
+            <div class="message-time">${formatTime(msg.timestamp)}</div>
+          </div>
+        `).join('')}
+      `;
+
+      messageContent.scrollTop = messageContent.scrollHeight;
+      updateAdminMessageBadge();
+    }
+
+    function sendAdminMessage() {
+      const userEmail = sessionStorage.getItem('adminChatUser');
+      const chatType = sessionStorage.getItem('adminChatType') || 'registered';
+      const messageText = document.getElementById('adminMessageText').value.trim();
+      
+      if (!messageText) {
+        alert('Please enter a message');
+        return;
+      }
+
+      if (!userEmail) {
+        alert('No user selected');
+        return;
+      }
+
+      if (chatType === 'visitor') {
+        // Store reply to visitor
+        const visitorReplyKey = `visitor_reply_${userEmail}`;
+        const replies = JSON.parse(localStorage.getItem(visitorReplyKey)) || [];
+        replies.push({
+          id: Date.now(),
+          text: messageText,
+          timestamp: new Date().toISOString(),
+          isAdmin: true
+        });
+        localStorage.setItem(visitorReplyKey, JSON.stringify(replies));
+
+        // Also add to main messages display
+        const messageContent = document.getElementById('adminMessageContent');
+        const newMessage = `
+          <div class="message-item message-owner">
+            <div class="message-box">
+              <strong>You (Admin)</strong><br/>
+              ${messageText}
+            </div>
+            <div class="message-time">Just now</div>
+          </div>
+        `;
+        messageContent.innerHTML += newMessage;
+      } else {
+        // Store reply to registered user
+        const messagesKey = `messages_${userEmail}`;
+        const messages = JSON.parse(localStorage.getItem(messagesKey)) || [];
+        
+        messages.push({
+          id: Date.now(),
+          text: messageText,
+          timestamp: new Date().toISOString(),
+          isFromUser: true,
+          senderName: 'Admin',
+          read: false
+        });
+
+        localStorage.setItem(messagesKey, JSON.stringify(messages));
+        loadAdminChatMessages(userEmail);
+      }
+
+      document.getElementById('adminMessageText').value = '';
+      loadAdminMessages();
+    }
+
+    function updateAdminMessageBadge() {
+      const allUsers = JSON.parse(localStorage.getItem('registeredAccounts')) || [];
+      const incomingMessages = JSON.parse(localStorage.getItem('incoming_messages')) || [];
+      let totalUnread = 0;
+
+      // Count unread from registered users
+      allUsers.forEach(userEmail => {
+        const messagesKey = `messages_${userEmail}`;
+        const messages = JSON.parse(localStorage.getItem(messagesKey)) || [];
+        totalUnread += messages.filter(m => !m.isFromUser && !m.read).length;
+      });
+
+      // Count unread from visitors
+      totalUnread += incomingMessages.filter(m => !m.read).length;
+
+      const badge = document.getElementById('adminMessageBadge');
+      if (totalUnread > 0) {
+        badge.style.display = 'flex';
+        badge.textContent = totalUnread;
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+
+    function formatTime(isoString) {
+      const date = new Date(isoString);
+      return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    // ==================== COMPLAINTS SYSTEM ====================
+    
+    function loadComplaints() {
+      const complaintsKey = 'website_complaints';
+      const complaints = JSON.parse(localStorage.getItem(complaintsKey)) || [];
+      
+      let complaintsHTML = '';
+
+      if (complaints.length === 0) {
+        complaintsHTML = '<p style="color: #999; text-align: center; padding: 40px 20px;">No complaints yet</p>';
+      } else {
+        complaintsHTML = complaints.map((complaint, idx) => `
+          <div class="profile-card">
+            <div class="profile-card-header" onclick="toggleComplaintCard('complaint-${idx}')">
+              <h3>📌 ${complaint.name} - ${complaint.category.toUpperCase()}</h3>
+              <span class="profile-card-toggle">${complaint.status === 'pending' ? '🔴 Pending' : '✅ Resolved'}</span>
+            </div>
+            <div class="profile-card-content" id="complaint-${idx}">
+              <div class="profile-field">
+                <div class="profile-field-label">Email</div>
+                <div class="profile-field-value">${complaint.email}</div>
+              </div>
+              <div class="profile-field">
+                <div class="profile-field-label">Category</div>
+                <div class="profile-field-value">${complaint.category}</div>
+              </div>
+              <div class="profile-field">
+                <div class="profile-field-label">Message</div>
+                <div class="profile-field-value">${complaint.message}</div>
+              </div>
+              <div class="profile-field">
+                <div class="profile-field-label">Date</div>
+                <div class="profile-field-value">${new Date(complaint.timestamp).toLocaleDateString()}</div>
+              </div>
+              <div style="margin-top: 15px; display: flex; gap: 10px;">
+                <button onclick="markComplaintResolved('${complaint.id}')" style="background: #27ae60; color: white; padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer;">✓ Mark Resolved</button>
+                <button onclick="sendEmailToComplainer('${complaint.email}', '${complaint.name}')" style="background: #667eea; color: white; padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer;">📧 Send Email</button>
+                <button onclick="deleteComplaint('${complaint.id}')" style="background: #e74c3c; color: white; padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer;">🗑️ Delete</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('complaintsContainer').innerHTML = complaintsHTML;
+    }
+
+    function toggleComplaintCard(cardId) {
+      const content = document.getElementById(cardId);
+      content.classList.toggle('expanded');
+    }
+
+    function markComplaintResolved(complaintId) {
+      const complaintsKey = 'website_complaints';
+      let complaints = JSON.parse(localStorage.getItem(complaintsKey)) || [];
+      
+      complaints = complaints.map(c => 
+        c.id === parseInt(complaintId) ? { ...c, status: 'resolved' } : c
+      );
+
+      localStorage.setItem(complaintsKey, JSON.stringify(complaints));
+      loadComplaints();
+      alert('✓ Complaint marked as resolved');
+    }
+
+    function deleteComplaint(complaintId) {
+      if (!confirm('Are you sure you want to delete this complaint?')) return;
+      
+      const complaintsKey = 'website_complaints';
+      let complaints = JSON.parse(localStorage.getItem(complaintsKey)) || [];
+      
+      complaints = complaints.filter(c => c.id !== parseInt(complaintId));
+      localStorage.setItem(complaintsKey, JSON.stringify(complaints));
+      loadComplaints();
+      alert('✓ Complaint deleted');
+    }
+
+    function sendEmailToComplainer(email, name) {
+      openEmailModal(email);
+    }
+
+    // ==================== EMAIL SYSTEM ====================
+    
+    function openEmailModal(recipientEmail = '') {
+      document.getElementById('emailRecipient').value = recipientEmail;
+      document.getElementById('emailSubject').value = '';
+      document.getElementById('emailMessage').value = '';
+      document.getElementById('emailModal').classList.add('active');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeEmailModal() {
+      document.getElementById('emailModal').classList.remove('active');
+      document.body.classList.remove('modal-open');
+    }
+
+    function sendEmail() {
+      const recipient = document.getElementById('emailRecipient').value.trim();
+      const subject = document.getElementById('emailSubject').value.trim();
+      const message = document.getElementById('emailMessage').value.trim();
+
+      if (!recipient || !subject || !message) {
+        alert('Please fill in all fields');
+        return;
+      }
+
+      // Store email in sent emails
+      const sentEmailsKey = 'sent_emails';
+      const sentEmails = JSON.parse(localStorage.getItem(sentEmailsKey)) || [];
+
+      sentEmails.push({
+        id: Date.now(),
+        recipient: recipient,
+        subject: subject,
+        message: message,
+        timestamp: new Date().toISOString(),
+        status: 'sent'
+      });
+
+      localStorage.setItem(sentEmailsKey, JSON.stringify(sentEmails));
+
+      alert(`✓ Email sent to ${recipient}!\n\nSubject: ${subject}\n\nNote: In a real system, this would integrate with an email service like Gmail, SendGrid, or SMTP server.`);
+      closeEmailModal();
+    }
+
+    // ==================== ADMIN CHAT INITIATION ====================
+    
+    function initiateUserChat(userEmail) {
+      sessionStorage.setItem('adminChatUser', userEmail);
+      sessionStorage.setItem('adminChatType', 'registered');
+      openAdminMessageModal();
+    }
+
+    // Load everything on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      loadComplaints();
+      loadAdminMessages();
+      updateAdminMessageBadge();
+    });
+  </script>
+
+  <!-- Admin Message Modal -->
+  <div class="message-modal" id="adminMessageModal">
+    <div class="message-container">
+      <div class="message-header">
+        <h3>💬 Messages</h3>
+        <button class="message-close" onclick="closeAdminMessageModal()">✕</button>
+      </div>
+      
+      <div class="message-content" id="adminMessageContent">
+        <div style="text-align: center; padding: 40px 20px; color: #999;">
+          <p style="font-size: 18px; margin-bottom: 10px;">📭 No messages yet</p>
+          <p style="font-size: 14px;">Messages from visitors will appear here</p>
+        </div>
+      </div>
+      
+      <div class="message-input-area">
+        <textarea id="adminMessageText" placeholder="Type your response..." style=""></textarea>
+        <button onclick="sendAdminMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

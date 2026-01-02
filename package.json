@@ -1,0 +1,31 @@
+{
+  "name": "cv-builder-portfolio",
+  "version": "1.0.0",
+  "description": "Modern CV Builder with Chat, Messaging, and Email Notifications",
+  "main": "original_site.html",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "start": "python -m http.server 8000",
+    "build": "echo 'Static site - no build needed'"
+  },
+  "keywords": [
+    "cv",
+    "portfolio",
+    "builder",
+    "chat",
+    "email",
+    "emailjs",
+    "responsive"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/cv-builder.git"
+  },
+  "homepage": "https://your-domain.vercel.app",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {}
+}
